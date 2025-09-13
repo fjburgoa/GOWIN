@@ -1,0 +1,10 @@
+Reading netlist file: "C:\Users\fjbur\OneDrive\Documentos\gowin00_examples\Gowin_UART_Master_RefDesign\project\gw_uart_master\impl\gwsynthesis\gw_uart_master.vg"
+Parsing netlist file "C:\Users\fjbur\OneDrive\Documentos\gowin00_examples\Gowin_UART_Master_RefDesign\project\gw_uart_master\impl\gwsynthesis\gw_uart_master.vg" completed
+WARN  (PA1003) : Invalid parameterized value 'GW1N-4B'(DEVICE) specified for instance 'your_instance_name/rpll_inst'
+Processing netlist completed
+Reading constraint file: "C:\Users\fjbur\OneDrive\Documentos\gowin00_examples\Gowin_UART_Master_RefDesign\project\gw_uart_master\src\gw_uart_master.cst"
+ERROR  (CT1136) : Bank 3 vccio(1.8) is locked by other constraint or embedded port, conflicting BANK_VCCIO set by 'error_flag_obuf' : IO_TYPE = LVCMOS33 in the same bank
+ERROR  (CT1136) : Bank 3 vccio(1.8) is locked by other constraint or embedded port, conflicting BANK_VCCIO set by 'receive_flag_obuf' : IO_TYPE = LVCMOS33 in the same bank
+ERROR  (CT1136) : Bank 3 vccio(1.8) is locked by other constraint or embedded port, conflicting BANK_VCCIO set by 'key2_ibuf' : IO_TYPE = LVCMOS33 in the same bank
+ERROR  (CT1136) : Bank 3 vccio(1.8) is locked by other constraint or embedded port, conflicting BANK_VCCIO set by 'rst_n_ibuf' : IO_TYPE = LVCMOS33 in the same bank
+Physical Constraint parsed completed with errors

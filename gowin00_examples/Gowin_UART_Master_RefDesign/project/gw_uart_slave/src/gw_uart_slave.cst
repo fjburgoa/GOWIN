@@ -1,0 +1,18 @@
+//Copyright (C)2014-2021 Gowin Semiconductor Corporation.
+//All rights reserved. 
+//File Title: Physical Constraints file
+//GOWIN Version: 1.9.8.01
+//Part Number: GW1N-LV4LQ144C6/I5
+//Device: GW1N-4
+//Created Time: Fri 09 17 10:11:20 2021
+
+IO_LOC "receive_flag" 60;
+IO_PORT "receive_flag" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;
+IO_LOC "TXD" 131;
+IO_PORT "TXD" IO_TYPE=LVCMOS33 PULL_MODE=UP DRIVE=8;
+IO_LOC "RXD" 132;
+IO_PORT "RXD" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC "RSTN" 43;
+IO_PORT "RSTN" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+IO_LOC "SCLK" 6;
+IO_PORT "SCLK" IO_TYPE=LVCMOS33 PULL_MODE=UP;

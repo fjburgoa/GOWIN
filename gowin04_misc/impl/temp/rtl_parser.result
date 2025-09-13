@@ -1,0 +1,76 @@
+[
+ {
+  "InstFile" : "C:/Users/fjbur/OneDrive/Documentos/gowin04_misc/src/code.v",
+  "InstLine" : 1,
+  "InstName" : "top",
+  "ModuleFile" : "C:/Users/fjbur/OneDrive/Documentos/gowin04_misc/src/code.v",
+  "ModuleLine" : 1,
+  "ModuleName" : "top",
+  "SubInsts" : [
+   {
+    "InstFile" : "C:/Users/fjbur/OneDrive/Documentos/gowin04_misc/src/code.v",
+    "InstLine" : 15,
+    "InstName" : "my_OSC",
+    "ModuleFile" : "C:/Users/fjbur/OneDrive/Documentos/gowin04_misc/src/gowin_osc/gowin_osc.v",
+    "ModuleLine" : 10,
+    "ModuleName" : "Gowin_OSC"
+   },
+   {
+    "InstFile" : "C:/Users/fjbur/OneDrive/Documentos/gowin04_misc/src/code.v",
+    "InstLine" : 22,
+    "InstName" : "my_rPLL",
+    "ModuleFile" : "C:/Users/fjbur/OneDrive/Documentos/gowin04_misc/src/gowin_rpll/gowin_rpll.v",
+    "ModuleLine" : 10,
+    "ModuleName" : "Gowin_rPLL"
+   },
+   {
+    "InstFile" : "C:/Users/fjbur/OneDrive/Documentos/gowin04_misc/src/code.v",
+    "InstLine" : 30,
+    "InstName" : "my_DIV1",
+    "ModuleFile" : "C:/Users/fjbur/OneDrive/Documentos/gowin04_misc/src/gowin_clkdiv/gowin_clkdiv.v",
+    "ModuleLine" : 10,
+    "ModuleName" : "Gowin_CLKDIV"
+   },
+   {
+    "InstFile" : "C:/Users/fjbur/OneDrive/Documentos/gowin04_misc/src/code.v",
+    "InstLine" : 36,
+    "InstName" : "my_DIV2",
+    "ModuleFile" : "C:/Users/fjbur/OneDrive/Documentos/gowin04_misc/src/gowin_clkdiv/gowin_clkdiv.v",
+    "ModuleLine" : 10,
+    "ModuleName" : "Gowin_CLKDIV"
+   },
+   {
+    "InstFile" : "C:/Users/fjbur/OneDrive/Documentos/gowin04_misc/src/code.v",
+    "InstLine" : 42,
+    "InstName" : "my_DIV3",
+    "ModuleFile" : "C:/Users/fjbur/OneDrive/Documentos/gowin04_misc/src/gowin_clkdiv/gowin_clkdiv.v",
+    "ModuleLine" : 10,
+    "ModuleName" : "Gowin_CLKDIV"
+   },
+   {
+    "InstFile" : "C:/Users/fjbur/OneDrive/Documentos/gowin04_misc/src/code.v",
+    "InstLine" : 48,
+    "InstName" : "my_DIV4",
+    "ModuleFile" : "C:/Users/fjbur/OneDrive/Documentos/gowin04_misc/src/gowin_clkdiv/gowin_clkdiv.v",
+    "ModuleLine" : 10,
+    "ModuleName" : "Gowin_CLKDIV"
+   },
+   {
+    "InstFile" : "C:/Users/fjbur/OneDrive/Documentos/gowin04_misc/src/code.v",
+    "InstLine" : 54,
+    "InstName" : "my_DIV5",
+    "ModuleFile" : "C:/Users/fjbur/OneDrive/Documentos/gowin04_misc/src/gowin_clkdiv/gowin_clkdiv.v",
+    "ModuleLine" : 10,
+    "ModuleName" : "Gowin_CLKDIV"
+   },
+   {
+    "InstFile" : "C:/Users/fjbur/OneDrive/Documentos/gowin04_misc/src/code.v",
+    "InstLine" : 60,
+    "InstName" : "my_DIV6",
+    "ModuleFile" : "C:/Users/fjbur/OneDrive/Documentos/gowin04_misc/src/gowin_clkdiv/gowin_clkdiv.v",
+    "ModuleLine" : 10,
+    "ModuleName" : "Gowin_CLKDIV"
+   }
+  ]
+ }
+]

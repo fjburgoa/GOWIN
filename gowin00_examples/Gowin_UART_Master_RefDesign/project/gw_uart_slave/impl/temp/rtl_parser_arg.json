@@ -1,0 +1,21 @@
+{
+ "Device" : "GW1NR-9C",
+ "Files" : [
+  {
+   "Path" : "C:/Users/fjbur/OneDrive/Documentos/gowin00_examples/Gowin_UART_Master_RefDesign/project/gw_uart_slave/src/gw_uart_slave.v",
+   "Type" : "verilog"
+  },
+  {
+   "Path" : "C:/Users/fjbur/OneDrive/Documentos/gowin00_examples/Gowin_UART_Master_RefDesign/project/gw_uart_slave/src/uart_slave.v",
+   "Type" : "verilog"
+  }
+ ],
+ "IncludePath" : [
+  "src"
+ ],
+ "LoopLimit" : 2000,
+ "ResultFile" : "C:/Users/fjbur/OneDrive/Documentos/gowin00_examples/Gowin_UART_Master_RefDesign/project/gw_uart_slave/impl/temp/rtl_parser.result",
+ "Top" : "gw_uart_slave",
+ "VerilogStd" : "verilog_2001",
+ "VhdlStd" : "vhdl_93"
+}

@@ -1,0 +1,2098 @@
+//Copyright (C)2014-2021 Gowin Semiconductor Corporation.
+//All rights reserved.
+//File Title: Post-PnR Simulation Model file
+//GOWIN Version: V1.9.8.01
+//Created Time: Wed Oct 13 16:59:02 2021
+
+module gw_uart_slave(
+	SCLK,
+	RSTN,
+	RXD,
+	TXD,
+	receive_flag
+);
+input SCLK;
+input RSTN;
+input RXD;
+output TXD;
+output receive_flag;
+wire GND;
+wire RSTN;
+wire RSTN_d;
+wire RXD;
+wire RXD_d;
+wire SCLK;
+wire SCLK_d;
+wire TXD;
+wire TXD_d;
+wire VCC;
+wire receive_flag;
+wire receive_flag_4;
+wire \u_uart_slave/fram_end ;
+wire \u_uart_slave/n28_6 ;
+wire [7:0] \u_uart_slave/trans_data ;
+wire \u_uart_slave/u_uart_slave_rx/n149_3 ;
+wire \u_uart_slave/u_uart_slave_rx/n226_3 ;
+wire \u_uart_slave/u_uart_slave_rx/cnt_en_8 ;
+wire \u_uart_slave/u_uart_slave_rx/n183_5 ;
+wire \u_uart_slave/u_uart_slave_rx/n181_5 ;
+wire \u_uart_slave/u_uart_slave_rx/n80_5 ;
+wire \u_uart_slave/u_uart_slave_rx/n81_5 ;
+wire \u_uart_slave/u_uart_slave_rx/n82_5 ;
+wire \u_uart_slave/u_uart_slave_rx/n83_5 ;
+wire \u_uart_slave/u_uart_slave_rx/n84_5 ;
+wire \u_uart_slave/u_uart_slave_rx/n85_5 ;
+wire \u_uart_slave/u_uart_slave_rx/n86_5 ;
+wire \u_uart_slave/u_uart_slave_rx/n87_5 ;
+wire \u_uart_slave/u_uart_slave_rx/n88_5 ;
+wire \u_uart_slave/u_uart_slave_rx/n89_5 ;
+wire \u_uart_slave/u_uart_slave_rx/n91_5 ;
+wire \u_uart_slave/u_uart_slave_rx/n92_5 ;
+wire \u_uart_slave/u_uart_slave_rx/n94_5 ;
+wire \u_uart_slave/u_uart_slave_rx/n96_5 ;
+wire \u_uart_slave/u_uart_slave_rx/n97_5 ;
+wire \u_uart_slave/u_uart_slave_rx/n98_5 ;
+wire \u_uart_slave/u_uart_slave_rx/n100_5 ;
+wire \u_uart_slave/u_uart_slave_rx/n23_6 ;
+wire \u_uart_slave/u_uart_slave_rx/n19_5 ;
+wire \u_uart_slave/u_uart_slave_rx/n19_6 ;
+wire \u_uart_slave/u_uart_slave_rx/n149_4 ;
+wire \u_uart_slave/u_uart_slave_rx/n149_5 ;
+wire \u_uart_slave/u_uart_slave_rx/n149_6 ;
+wire \u_uart_slave/u_uart_slave_rx/n226_4 ;
+wire \u_uart_slave/u_uart_slave_rx/n332_4 ;
+wire \u_uart_slave/u_uart_slave_rx/n332_5 ;
+wire \u_uart_slave/u_uart_slave_rx/cnt_en_9 ;
+wire \u_uart_slave/u_uart_slave_rx/n184_6 ;
+wire \u_uart_slave/u_uart_slave_rx/n182_6 ;
+wire \u_uart_slave/u_uart_slave_rx/n80_6 ;
+wire \u_uart_slave/u_uart_slave_rx/n80_7 ;
+wire \u_uart_slave/u_uart_slave_rx/n81_6 ;
+wire \u_uart_slave/u_uart_slave_rx/n82_6 ;
+wire \u_uart_slave/u_uart_slave_rx/n83_6 ;
+wire \u_uart_slave/u_uart_slave_rx/n84_6 ;
+wire \u_uart_slave/u_uart_slave_rx/n85_6 ;
+wire \u_uart_slave/u_uart_slave_rx/n86_6 ;
+wire \u_uart_slave/u_uart_slave_rx/n88_6 ;
+wire \u_uart_slave/u_uart_slave_rx/n91_6 ;
+wire \u_uart_slave/u_uart_slave_rx/n91_7 ;
+wire \u_uart_slave/u_uart_slave_rx/n96_6 ;
+wire \u_uart_slave/u_uart_slave_rx/n97_6 ;
+wire \u_uart_slave/u_uart_slave_rx/n100_6 ;
+wire \u_uart_slave/u_uart_slave_rx/n19_7 ;
+wire \u_uart_slave/u_uart_slave_rx/n19_8 ;
+wire \u_uart_slave/u_uart_slave_rx/n19_9 ;
+wire \u_uart_slave/u_uart_slave_rx/n19_10 ;
+wire \u_uart_slave/u_uart_slave_rx/n19_11 ;
+wire \u_uart_slave/u_uart_slave_rx/n80_8 ;
+wire \u_uart_slave/u_uart_slave_rx/n80_9 ;
+wire \u_uart_slave/u_uart_slave_rx/n92_9 ;
+wire \u_uart_slave/u_uart_slave_rx/n101_7 ;
+wire \u_uart_slave/u_uart_slave_rx/n182_8 ;
+wire \u_uart_slave/u_uart_slave_rx/n87_8 ;
+wire \u_uart_slave/u_uart_slave_rx/n95_7 ;
+wire \u_uart_slave/u_uart_slave_rx/n96_9 ;
+wire \u_uart_slave/u_uart_slave_rx/n19_13 ;
+wire \u_uart_slave/u_uart_slave_rx/n103_7 ;
+wire \u_uart_slave/u_uart_slave_rx/n102_7 ;
+wire \u_uart_slave/u_uart_slave_rx/n99_7 ;
+wire \u_uart_slave/u_uart_slave_rx/n93_7 ;
+wire \u_uart_slave/u_uart_slave_rx/n90_7 ;
+wire \u_uart_slave/u_uart_slave_rx/n184_14 ;
+wire \u_uart_slave/u_uart_slave_rx/cnt_n_3_10 ;
+wire \u_uart_slave/u_uart_slave_rx/n252_7 ;
+wire \u_uart_slave/u_uart_slave_rx/div_end ;
+wire \u_uart_slave/u_uart_slave_rx/shift_flag ;
+wire \u_uart_slave/u_uart_slave_rx/cnt_en ;
+wire [1:0] \u_uart_slave/u_uart_slave_rx/rx_reg ;
+wire [23:0] \u_uart_slave/u_uart_slave_rx/div_cnt ;
+wire [9:0] \u_uart_slave/u_uart_slave_rx/shift_data_rx ;
+wire [3:0] \u_uart_slave/u_uart_slave_rx/cnt_n ;
+wire \u_uart_slave/u_uart_slave_tx/n209_25 ;
+wire \u_uart_slave/u_uart_slave_tx/n209_26 ;
+wire \u_uart_slave/u_uart_slave_tx/n26_3 ;
+wire \u_uart_slave/u_uart_slave_tx/n165_3 ;
+wire \u_uart_slave/u_uart_slave_tx/n209_34 ;
+wire \u_uart_slave/u_uart_slave_tx/busy_n_8 ;
+wire \u_uart_slave/u_uart_slave_tx/n218_5 ;
+wire \u_uart_slave/u_uart_slave_tx/n143_5 ;
+wire \u_uart_slave/u_uart_slave_tx/n103_5 ;
+wire \u_uart_slave/u_uart_slave_tx/n100_5 ;
+wire \u_uart_slave/u_uart_slave_tx/n98_5 ;
+wire \u_uart_slave/u_uart_slave_tx/n97_5 ;
+wire \u_uart_slave/u_uart_slave_tx/n95_5 ;
+wire \u_uart_slave/u_uart_slave_tx/n93_5 ;
+wire \u_uart_slave/u_uart_slave_tx/n91_5 ;
+wire \u_uart_slave/u_uart_slave_tx/n90_5 ;
+wire \u_uart_slave/u_uart_slave_tx/n89_5 ;
+wire \u_uart_slave/u_uart_slave_tx/n88_5 ;
+wire \u_uart_slave/u_uart_slave_tx/n87_5 ;
+wire \u_uart_slave/u_uart_slave_tx/n86_5 ;
+wire \u_uart_slave/u_uart_slave_tx/n85_5 ;
+wire \u_uart_slave/u_uart_slave_tx/n84_5 ;
+wire \u_uart_slave/u_uart_slave_tx/n83_5 ;
+wire \u_uart_slave/u_uart_slave_tx/n82_5 ;
+wire \u_uart_slave/u_uart_slave_tx/n209_36 ;
+wire \u_uart_slave/u_uart_slave_tx/n216_5 ;
+wire \u_uart_slave/u_uart_slave_tx/n219_5 ;
+wire \u_uart_slave/u_uart_slave_tx/n217_5 ;
+wire \u_uart_slave/u_uart_slave_tx/n26_4 ;
+wire \u_uart_slave/u_uart_slave_tx/n26_5 ;
+wire \u_uart_slave/u_uart_slave_tx/n26_6 ;
+wire \u_uart_slave/u_uart_slave_tx/n165_4 ;
+wire \u_uart_slave/u_uart_slave_tx/cnt_n_3_9 ;
+wire \u_uart_slave/u_uart_slave_tx/busy_n_9 ;
+wire \u_uart_slave/u_uart_slave_tx/n220_6 ;
+wire \u_uart_slave/u_uart_slave_tx/n144_6 ;
+wire \u_uart_slave/u_uart_slave_tx/n142_6 ;
+wire \u_uart_slave/u_uart_slave_tx/n102_6 ;
+wire \u_uart_slave/u_uart_slave_tx/n97_6 ;
+wire \u_uart_slave/u_uart_slave_tx/n96_6 ;
+wire \u_uart_slave/u_uart_slave_tx/n94_6 ;
+wire \u_uart_slave/u_uart_slave_tx/n92_6 ;
+wire \u_uart_slave/u_uart_slave_tx/n90_6 ;
+wire \u_uart_slave/u_uart_slave_tx/n88_6 ;
+wire \u_uart_slave/u_uart_slave_tx/n87_6 ;
+wire \u_uart_slave/u_uart_slave_tx/n86_6 ;
+wire \u_uart_slave/u_uart_slave_tx/n85_6 ;
+wire \u_uart_slave/u_uart_slave_tx/n84_6 ;
+wire \u_uart_slave/u_uart_slave_tx/n82_6 ;
+wire \u_uart_slave/u_uart_slave_tx/n216_6 ;
+wire \u_uart_slave/u_uart_slave_tx/n26_7 ;
+wire \u_uart_slave/u_uart_slave_tx/n26_8 ;
+wire \u_uart_slave/u_uart_slave_tx/n26_9 ;
+wire \u_uart_slave/u_uart_slave_tx/n26_10 ;
+wire \u_uart_slave/u_uart_slave_tx/n26_11 ;
+wire \u_uart_slave/u_uart_slave_tx/n165_5 ;
+wire \u_uart_slave/u_uart_slave_tx/n99_7 ;
+wire \u_uart_slave/u_uart_slave_tx/n96_7 ;
+wire \u_uart_slave/u_uart_slave_tx/n94_7 ;
+wire \u_uart_slave/u_uart_slave_tx/n92_7 ;
+wire \u_uart_slave/u_uart_slave_tx/n84_7 ;
+wire \u_uart_slave/u_uart_slave_tx/n83_7 ;
+wire \u_uart_slave/u_uart_slave_tx/n220_8 ;
+wire \u_uart_slave/u_uart_slave_tx/n83_9 ;
+wire \u_uart_slave/u_uart_slave_tx/n89_8 ;
+wire \u_uart_slave/u_uart_slave_tx/n142_8 ;
+wire \u_uart_slave/u_uart_slave_tx/n144_8 ;
+wire \u_uart_slave/u_uart_slave_tx/n99_9 ;
+wire \u_uart_slave/u_uart_slave_tx/n101_8 ;
+wire \u_uart_slave/u_uart_slave_tx/n92_9 ;
+wire \u_uart_slave/u_uart_slave_tx/n94_9 ;
+wire \u_uart_slave/u_uart_slave_tx/n96_9 ;
+wire \u_uart_slave/u_uart_slave_tx/n99_11 ;
+wire \u_uart_slave/u_uart_slave_tx/n101_10 ;
+wire \u_uart_slave/u_uart_slave_tx/n102_8 ;
+wire \u_uart_slave/u_uart_slave_tx/n104_7 ;
+wire \u_uart_slave/u_uart_slave_tx/n105_7 ;
+wire \u_uart_slave/u_uart_slave_tx/n145_8 ;
+wire \u_uart_slave/u_uart_slave_tx/cnt_n_3_13 ;
+wire \u_uart_slave/u_uart_slave_tx/div_end ;
+wire \u_uart_slave/u_uart_slave_tx/shift_flag ;
+wire \u_uart_slave/u_uart_slave_tx/busy_n ;
+wire \u_uart_slave/u_uart_slave_tx/n209_28 ;
+wire \u_uart_slave/u_uart_slave_tx/n209_30 ;
+wire \u_uart_slave/u_uart_slave_tx/n209_32 ;
+wire [23:0] \u_uart_slave/u_uart_slave_tx/div_cnt ;
+wire [9:1] \u_uart_slave/u_uart_slave_tx/shift_data ;
+wire [3:0] \u_uart_slave/u_uart_slave_tx/bit_num ;
+wire [3:0] \u_uart_slave/u_uart_slave_tx/cnt_n ;
+VCC VCC_cZ (
+  .V(VCC)
+);
+GND GND_cZ (
+  .G(GND)
+);
+GSR GSR (
+	.GSRI(VCC)
+);
+IBUF SCLK_ibuf (
+	.I(SCLK),
+	.O(SCLK_d)
+);
+IBUF RSTN_ibuf (
+	.I(RSTN),
+	.O(RSTN_d)
+);
+IBUF RXD_ibuf (
+	.I(RXD),
+	.O(RXD_d)
+);
+OBUF TXD_obuf (
+	.I(TXD_d),
+	.O(TXD)
+);
+OBUF receive_flag_obuf (
+	.I(receive_flag_4),
+	.O(receive_flag)
+);
+LUT4 \u_uart_slave/u_uart_slave_rx/n149_s0  (
+	.I0(\u_uart_slave/u_uart_slave_rx/n19_5 ),
+	.I1(\u_uart_slave/u_uart_slave_rx/n149_4 ),
+	.I2(\u_uart_slave/u_uart_slave_rx/n149_5 ),
+	.I3(\u_uart_slave/u_uart_slave_rx/n149_6 ),
+	.F(\u_uart_slave/u_uart_slave_rx/n149_3 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n149_s0 .INIT=16'h8000;
+LUT2 \u_uart_slave/u_uart_slave_rx/n226_s0  (
+	.I0(\u_uart_slave/u_uart_slave_rx/div_end ),
+	.I1(\u_uart_slave/u_uart_slave_rx/n226_4 ),
+	.F(\u_uart_slave/u_uart_slave_rx/n226_3 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n226_s0 .INIT=4'h8;
+LUT4 \u_uart_slave/u_uart_slave_rx/cnt_en_s3  (
+	.I0(\u_uart_slave/u_uart_slave_rx/n19_6 ),
+	.I1(\u_uart_slave/u_uart_slave_rx/n226_4 ),
+	.I2(\u_uart_slave/u_uart_slave_rx/n19_5 ),
+	.I3(\u_uart_slave/u_uart_slave_rx/cnt_en_9 ),
+	.F(\u_uart_slave/u_uart_slave_rx/cnt_en_8 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/cnt_en_s3 .INIT=16'hFF80;
+LUT3 \u_uart_slave/u_uart_slave_rx/n183_s1  (
+	.I0(\u_uart_slave/u_uart_slave_rx/cnt_n [0]),
+	.I1(\u_uart_slave/u_uart_slave_rx/cnt_n [1]),
+	.I2(\u_uart_slave/u_uart_slave_rx/n184_6 ),
+	.F(\u_uart_slave/u_uart_slave_rx/n183_5 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n183_s1 .INIT=8'h60;
+LUT4 \u_uart_slave/u_uart_slave_rx/n181_s1  (
+	.I0(\u_uart_slave/u_uart_slave_rx/cnt_n [2]),
+	.I1(\u_uart_slave/u_uart_slave_rx/n182_6 ),
+	.I2(\u_uart_slave/u_uart_slave_rx/cnt_n [3]),
+	.I3(\u_uart_slave/u_uart_slave_rx/n184_6 ),
+	.F(\u_uart_slave/u_uart_slave_rx/n181_5 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n181_s1 .INIT=16'h7800;
+LUT4 \u_uart_slave/u_uart_slave_rx/n80_s1  (
+	.I0(\u_uart_slave/u_uart_slave_rx/n80_6 ),
+	.I1(\u_uart_slave/u_uart_slave_rx/n80_7 ),
+	.I2(\u_uart_slave/u_uart_slave_rx/cnt_n_3_10 ),
+	.I3(\u_uart_slave/u_uart_slave_rx/div_cnt [23]),
+	.F(\u_uart_slave/u_uart_slave_rx/n80_5 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n80_s1 .INIT=16'h0708;
+LUT4 \u_uart_slave/u_uart_slave_rx/n81_s1  (
+	.I0(\u_uart_slave/u_uart_slave_rx/n80_6 ),
+	.I1(\u_uart_slave/u_uart_slave_rx/n81_6 ),
+	.I2(\u_uart_slave/u_uart_slave_rx/cnt_n_3_10 ),
+	.I3(\u_uart_slave/u_uart_slave_rx/div_cnt [22]),
+	.F(\u_uart_slave/u_uart_slave_rx/n81_5 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n81_s1 .INIT=16'h0708;
+LUT4 \u_uart_slave/u_uart_slave_rx/n82_s1  (
+	.I0(\u_uart_slave/u_uart_slave_rx/n80_6 ),
+	.I1(\u_uart_slave/u_uart_slave_rx/n82_6 ),
+	.I2(\u_uart_slave/u_uart_slave_rx/cnt_n_3_10 ),
+	.I3(\u_uart_slave/u_uart_slave_rx/div_cnt [21]),
+	.F(\u_uart_slave/u_uart_slave_rx/n82_5 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n82_s1 .INIT=16'h0708;
+LUT4 \u_uart_slave/u_uart_slave_rx/n83_s1  (
+	.I0(\u_uart_slave/u_uart_slave_rx/n80_6 ),
+	.I1(\u_uart_slave/u_uart_slave_rx/n83_6 ),
+	.I2(\u_uart_slave/u_uart_slave_rx/cnt_n_3_10 ),
+	.I3(\u_uart_slave/u_uart_slave_rx/div_cnt [20]),
+	.F(\u_uart_slave/u_uart_slave_rx/n83_5 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n83_s1 .INIT=16'h0708;
+LUT4 \u_uart_slave/u_uart_slave_rx/n84_s1  (
+	.I0(\u_uart_slave/u_uart_slave_rx/n80_6 ),
+	.I1(\u_uart_slave/u_uart_slave_rx/n84_6 ),
+	.I2(\u_uart_slave/u_uart_slave_rx/cnt_n_3_10 ),
+	.I3(\u_uart_slave/u_uart_slave_rx/div_cnt [19]),
+	.F(\u_uart_slave/u_uart_slave_rx/n84_5 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n84_s1 .INIT=16'h0708;
+LUT4 \u_uart_slave/u_uart_slave_rx/n85_s1  (
+	.I0(\u_uart_slave/u_uart_slave_rx/n80_6 ),
+	.I1(\u_uart_slave/u_uart_slave_rx/n85_6 ),
+	.I2(\u_uart_slave/u_uart_slave_rx/cnt_n_3_10 ),
+	.I3(\u_uart_slave/u_uart_slave_rx/div_cnt [18]),
+	.F(\u_uart_slave/u_uart_slave_rx/n85_5 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n85_s1 .INIT=16'h0708;
+LUT4 \u_uart_slave/u_uart_slave_rx/n86_s1  (
+	.I0(\u_uart_slave/u_uart_slave_rx/n86_6 ),
+	.I1(\u_uart_slave/u_uart_slave_rx/n80_6 ),
+	.I2(\u_uart_slave/u_uart_slave_rx/cnt_n_3_10 ),
+	.I3(\u_uart_slave/u_uart_slave_rx/div_cnt [17]),
+	.F(\u_uart_slave/u_uart_slave_rx/n86_5 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n86_s1 .INIT=16'h0708;
+LUT4 \u_uart_slave/u_uart_slave_rx/n87_s1  (
+	.I0(\u_uart_slave/u_uart_slave_rx/n80_6 ),
+	.I1(\u_uart_slave/u_uart_slave_rx/n87_8 ),
+	.I2(\u_uart_slave/u_uart_slave_rx/cnt_n_3_10 ),
+	.I3(\u_uart_slave/u_uart_slave_rx/div_cnt [16]),
+	.F(\u_uart_slave/u_uart_slave_rx/n87_5 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n87_s1 .INIT=16'h0708;
+LUT4 \u_uart_slave/u_uart_slave_rx/n88_s1  (
+	.I0(\u_uart_slave/u_uart_slave_rx/n88_6 ),
+	.I1(\u_uart_slave/u_uart_slave_rx/n80_6 ),
+	.I2(\u_uart_slave/u_uart_slave_rx/cnt_n_3_10 ),
+	.I3(\u_uart_slave/u_uart_slave_rx/div_cnt [15]),
+	.F(\u_uart_slave/u_uart_slave_rx/n88_5 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n88_s1 .INIT=16'h0708;
+LUT4 \u_uart_slave/u_uart_slave_rx/n89_s1  (
+	.I0(\u_uart_slave/u_uart_slave_rx/div_cnt [13]),
+	.I1(\u_uart_slave/u_uart_slave_rx/n80_6 ),
+	.I2(\u_uart_slave/u_uart_slave_rx/cnt_n_3_10 ),
+	.I3(\u_uart_slave/u_uart_slave_rx/div_cnt [14]),
+	.F(\u_uart_slave/u_uart_slave_rx/n89_5 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n89_s1 .INIT=16'h0708;
+LUT4 \u_uart_slave/u_uart_slave_rx/n91_s1  (
+	.I0(\u_uart_slave/u_uart_slave_rx/n91_6 ),
+	.I1(\u_uart_slave/u_uart_slave_rx/n91_7 ),
+	.I2(\u_uart_slave/u_uart_slave_rx/cnt_n_3_10 ),
+	.I3(\u_uart_slave/u_uart_slave_rx/div_cnt [12]),
+	.F(\u_uart_slave/u_uart_slave_rx/n91_5 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n91_s1 .INIT=16'h0708;
+LUT4 \u_uart_slave/u_uart_slave_rx/n92_s1  (
+	.I0(\u_uart_slave/u_uart_slave_rx/div_cnt [10]),
+	.I1(\u_uart_slave/u_uart_slave_rx/n92_9 ),
+	.I2(\u_uart_slave/u_uart_slave_rx/cnt_n_3_10 ),
+	.I3(\u_uart_slave/u_uart_slave_rx/div_cnt [11]),
+	.F(\u_uart_slave/u_uart_slave_rx/n92_5 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n92_s1 .INIT=16'h0708;
+LUT4 \u_uart_slave/u_uart_slave_rx/n94_s1  (
+	.I0(\u_uart_slave/u_uart_slave_rx/div_cnt [8]),
+	.I1(\u_uart_slave/u_uart_slave_rx/n91_7 ),
+	.I2(\u_uart_slave/u_uart_slave_rx/cnt_n_3_10 ),
+	.I3(\u_uart_slave/u_uart_slave_rx/div_cnt [9]),
+	.F(\u_uart_slave/u_uart_slave_rx/n94_5 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n94_s1 .INIT=16'h0708;
+LUT4 \u_uart_slave/u_uart_slave_rx/n96_s1  (
+	.I0(\u_uart_slave/u_uart_slave_rx/n96_6 ),
+	.I1(\u_uart_slave/u_uart_slave_rx/n96_9 ),
+	.I2(\u_uart_slave/u_uart_slave_rx/cnt_n_3_10 ),
+	.I3(\u_uart_slave/u_uart_slave_rx/div_cnt [7]),
+	.F(\u_uart_slave/u_uart_slave_rx/n96_5 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n96_s1 .INIT=16'h0708;
+LUT4 \u_uart_slave/u_uart_slave_rx/n97_s1  (
+	.I0(\u_uart_slave/u_uart_slave_rx/n97_6 ),
+	.I1(\u_uart_slave/u_uart_slave_rx/n96_6 ),
+	.I2(\u_uart_slave/u_uart_slave_rx/cnt_n_3_10 ),
+	.I3(\u_uart_slave/u_uart_slave_rx/div_cnt [6]),
+	.F(\u_uart_slave/u_uart_slave_rx/n97_5 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n97_s1 .INIT=16'h0708;
+LUT4 \u_uart_slave/u_uart_slave_rx/n98_s1  (
+	.I0(\u_uart_slave/u_uart_slave_rx/div_cnt [4]),
+	.I1(\u_uart_slave/u_uart_slave_rx/n96_6 ),
+	.I2(\u_uart_slave/u_uart_slave_rx/cnt_n_3_10 ),
+	.I3(\u_uart_slave/u_uart_slave_rx/div_cnt [5]),
+	.F(\u_uart_slave/u_uart_slave_rx/n98_5 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n98_s1 .INIT=16'h0708;
+LUT4 \u_uart_slave/u_uart_slave_rx/n100_s1  (
+	.I0(\u_uart_slave/u_uart_slave_rx/div_cnt [2]),
+	.I1(\u_uart_slave/u_uart_slave_rx/n100_6 ),
+	.I2(\u_uart_slave/u_uart_slave_rx/cnt_n_3_10 ),
+	.I3(\u_uart_slave/u_uart_slave_rx/div_cnt [3]),
+	.F(\u_uart_slave/u_uart_slave_rx/n100_5 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n100_s1 .INIT=16'h0708;
+LUT3 \u_uart_slave/u_uart_slave_rx/n23_s2  (
+	.I0(\u_uart_slave/u_uart_slave_rx/n19_5 ),
+	.I1(\u_uart_slave/u_uart_slave_rx/n19_6 ),
+	.I2(\u_uart_slave/u_uart_slave_rx/n226_4 ),
+	.F(\u_uart_slave/u_uart_slave_rx/n23_6 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n23_s2 .INIT=8'h7F;
+LUT3 \u_uart_slave/u_uart_slave_rx/n19_s1  (
+	.I0(\u_uart_slave/u_uart_slave_rx/n19_7 ),
+	.I1(\u_uart_slave/u_uart_slave_rx/n19_8 ),
+	.I2(\u_uart_slave/u_uart_slave_rx/n19_9 ),
+	.F(\u_uart_slave/u_uart_slave_rx/n19_5 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n19_s1 .INIT=8'h80;
+LUT4 \u_uart_slave/u_uart_slave_rx/n19_s2  (
+	.I0(\u_uart_slave/u_uart_slave_rx/n19_10 ),
+	.I1(\u_uart_slave/u_uart_slave_rx/n149_4 ),
+	.I2(\u_uart_slave/u_uart_slave_rx/n97_6 ),
+	.I3(\u_uart_slave/u_uart_slave_rx/n19_11 ),
+	.F(\u_uart_slave/u_uart_slave_rx/n19_6 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n19_s2 .INIT=16'h8000;
+LUT4 \u_uart_slave/u_uart_slave_rx/n149_s1  (
+	.I0(\u_uart_slave/u_uart_slave_rx/div_cnt [16]),
+	.I1(\u_uart_slave/u_uart_slave_rx/div_cnt [17]),
+	.I2(\u_uart_slave/u_uart_slave_rx/div_cnt [18]),
+	.I3(\u_uart_slave/u_uart_slave_rx/div_cnt [19]),
+	.F(\u_uart_slave/u_uart_slave_rx/n149_4 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n149_s1 .INIT=16'h0001;
+LUT4 \u_uart_slave/u_uart_slave_rx/n149_s2  (
+	.I0(\u_uart_slave/u_uart_slave_rx/div_cnt [5]),
+	.I1(\u_uart_slave/u_uart_slave_rx/div_cnt [3]),
+	.I2(\u_uart_slave/u_uart_slave_rx/div_cnt [4]),
+	.I3(\u_uart_slave/u_uart_slave_rx/div_cnt [0]),
+	.F(\u_uart_slave/u_uart_slave_rx/n149_5 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n149_s2 .INIT=16'h4000;
+LUT4 \u_uart_slave/u_uart_slave_rx/n149_s3  (
+	.I0(\u_uart_slave/u_uart_slave_rx/div_cnt [8]),
+	.I1(\u_uart_slave/u_uart_slave_rx/div_cnt [6]),
+	.I2(\u_uart_slave/u_uart_slave_rx/cnt_en ),
+	.I3(\u_uart_slave/u_uart_slave_rx/n19_10 ),
+	.F(\u_uart_slave/u_uart_slave_rx/n149_6 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n149_s3 .INIT=16'h4000;
+LUT4 \u_uart_slave/u_uart_slave_rx/n226_s1  (
+	.I0(\u_uart_slave/u_uart_slave_rx/cnt_n [0]),
+	.I1(\u_uart_slave/u_uart_slave_rx/cnt_n [2]),
+	.I2(\u_uart_slave/u_uart_slave_rx/cnt_n [1]),
+	.I3(\u_uart_slave/u_uart_slave_rx/cnt_n [3]),
+	.F(\u_uart_slave/u_uart_slave_rx/n226_4 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n226_s1 .INIT=16'h1000;
+LUT4 \u_uart_slave/u_uart_slave_rx/n332_s1  (
+	.I0(\u_uart_slave/trans_data [0]),
+	.I1(\u_uart_slave/trans_data [7]),
+	.I2(\u_uart_slave/trans_data [6]),
+	.I3(\u_uart_slave/trans_data [5]),
+	.F(\u_uart_slave/u_uart_slave_rx/n332_4 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n332_s1 .INIT=16'h1000;
+LUT4 \u_uart_slave/u_uart_slave_rx/n332_s2  (
+	.I0(\u_uart_slave/trans_data [1]),
+	.I1(\u_uart_slave/trans_data [2]),
+	.I2(\u_uart_slave/trans_data [3]),
+	.I3(\u_uart_slave/trans_data [4]),
+	.F(\u_uart_slave/u_uart_slave_rx/n332_5 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n332_s2 .INIT=16'h0001;
+LUT2 \u_uart_slave/u_uart_slave_rx/cnt_en_s4  (
+	.I0(\u_uart_slave/u_uart_slave_rx/rx_reg [0]),
+	.I1(\u_uart_slave/u_uart_slave_rx/rx_reg [1]),
+	.F(\u_uart_slave/u_uart_slave_rx/cnt_en_9 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/cnt_en_s4 .INIT=4'h4;
+LUT3 \u_uart_slave/u_uart_slave_rx/n184_s2  (
+	.I0(\u_uart_slave/u_uart_slave_rx/n226_4 ),
+	.I1(\u_uart_slave/u_uart_slave_rx/div_end ),
+	.I2(\u_uart_slave/u_uart_slave_rx/cnt_en ),
+	.F(\u_uart_slave/u_uart_slave_rx/n184_6 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n184_s2 .INIT=8'h70;
+LUT2 \u_uart_slave/u_uart_slave_rx/n182_s2  (
+	.I0(\u_uart_slave/u_uart_slave_rx/cnt_n [0]),
+	.I1(\u_uart_slave/u_uart_slave_rx/cnt_n [1]),
+	.F(\u_uart_slave/u_uart_slave_rx/n182_6 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n182_s2 .INIT=4'h8;
+LUT4 \u_uart_slave/u_uart_slave_rx/n80_s2  (
+	.I0(\u_uart_slave/u_uart_slave_rx/div_cnt [12]),
+	.I1(\u_uart_slave/u_uart_slave_rx/n80_8 ),
+	.I2(\u_uart_slave/u_uart_slave_rx/n96_6 ),
+	.I3(\u_uart_slave/u_uart_slave_rx/n91_6 ),
+	.F(\u_uart_slave/u_uart_slave_rx/n80_6 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n80_s2 .INIT=16'h8000;
+LUT4 \u_uart_slave/u_uart_slave_rx/n80_s3  (
+	.I0(\u_uart_slave/u_uart_slave_rx/div_cnt [21]),
+	.I1(\u_uart_slave/u_uart_slave_rx/div_cnt [22]),
+	.I2(\u_uart_slave/u_uart_slave_rx/n86_6 ),
+	.I3(\u_uart_slave/u_uart_slave_rx/n80_9 ),
+	.F(\u_uart_slave/u_uart_slave_rx/n80_7 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n80_s3 .INIT=16'h8000;
+LUT3 \u_uart_slave/u_uart_slave_rx/n81_s2  (
+	.I0(\u_uart_slave/u_uart_slave_rx/div_cnt [21]),
+	.I1(\u_uart_slave/u_uart_slave_rx/n86_6 ),
+	.I2(\u_uart_slave/u_uart_slave_rx/n80_9 ),
+	.F(\u_uart_slave/u_uart_slave_rx/n81_6 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n81_s2 .INIT=8'h80;
+LUT2 \u_uart_slave/u_uart_slave_rx/n82_s2  (
+	.I0(\u_uart_slave/u_uart_slave_rx/n86_6 ),
+	.I1(\u_uart_slave/u_uart_slave_rx/n80_9 ),
+	.F(\u_uart_slave/u_uart_slave_rx/n82_6 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n82_s2 .INIT=4'h8;
+LUT4 \u_uart_slave/u_uart_slave_rx/n83_s2  (
+	.I0(\u_uart_slave/u_uart_slave_rx/div_cnt [17]),
+	.I1(\u_uart_slave/u_uart_slave_rx/div_cnt [18]),
+	.I2(\u_uart_slave/u_uart_slave_rx/div_cnt [19]),
+	.I3(\u_uart_slave/u_uart_slave_rx/n86_6 ),
+	.F(\u_uart_slave/u_uart_slave_rx/n83_6 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n83_s2 .INIT=16'h8000;
+LUT3 \u_uart_slave/u_uart_slave_rx/n84_s2  (
+	.I0(\u_uart_slave/u_uart_slave_rx/div_cnt [17]),
+	.I1(\u_uart_slave/u_uart_slave_rx/div_cnt [18]),
+	.I2(\u_uart_slave/u_uart_slave_rx/n86_6 ),
+	.F(\u_uart_slave/u_uart_slave_rx/n84_6 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n84_s2 .INIT=8'h80;
+LUT2 \u_uart_slave/u_uart_slave_rx/n85_s2  (
+	.I0(\u_uart_slave/u_uart_slave_rx/div_cnt [17]),
+	.I1(\u_uart_slave/u_uart_slave_rx/n86_6 ),
+	.F(\u_uart_slave/u_uart_slave_rx/n85_6 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n85_s2 .INIT=4'h8;
+LUT4 \u_uart_slave/u_uart_slave_rx/n86_s2  (
+	.I0(\u_uart_slave/u_uart_slave_rx/div_cnt [13]),
+	.I1(\u_uart_slave/u_uart_slave_rx/div_cnt [14]),
+	.I2(\u_uart_slave/u_uart_slave_rx/div_cnt [15]),
+	.I3(\u_uart_slave/u_uart_slave_rx/div_cnt [16]),
+	.F(\u_uart_slave/u_uart_slave_rx/n86_6 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n86_s2 .INIT=16'h8000;
+LUT2 \u_uart_slave/u_uart_slave_rx/n88_s2  (
+	.I0(\u_uart_slave/u_uart_slave_rx/div_cnt [13]),
+	.I1(\u_uart_slave/u_uart_slave_rx/div_cnt [14]),
+	.F(\u_uart_slave/u_uart_slave_rx/n88_6 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n88_s2 .INIT=4'h8;
+LUT4 \u_uart_slave/u_uart_slave_rx/n91_s2  (
+	.I0(\u_uart_slave/u_uart_slave_rx/div_cnt [8]),
+	.I1(\u_uart_slave/u_uart_slave_rx/div_cnt [9]),
+	.I2(\u_uart_slave/u_uart_slave_rx/div_cnt [10]),
+	.I3(\u_uart_slave/u_uart_slave_rx/div_cnt [11]),
+	.F(\u_uart_slave/u_uart_slave_rx/n91_6 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n91_s2 .INIT=16'h8000;
+LUT2 \u_uart_slave/u_uart_slave_rx/n91_s3  (
+	.I0(\u_uart_slave/u_uart_slave_rx/n80_8 ),
+	.I1(\u_uart_slave/u_uart_slave_rx/n96_6 ),
+	.F(\u_uart_slave/u_uart_slave_rx/n91_7 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n91_s3 .INIT=4'h8;
+LUT4 \u_uart_slave/u_uart_slave_rx/n96_s2  (
+	.I0(\u_uart_slave/u_uart_slave_rx/div_cnt [0]),
+	.I1(\u_uart_slave/u_uart_slave_rx/div_cnt [1]),
+	.I2(\u_uart_slave/u_uart_slave_rx/div_cnt [2]),
+	.I3(\u_uart_slave/u_uart_slave_rx/div_cnt [3]),
+	.F(\u_uart_slave/u_uart_slave_rx/n96_6 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n96_s2 .INIT=16'h8000;
+LUT2 \u_uart_slave/u_uart_slave_rx/n97_s2  (
+	.I0(\u_uart_slave/u_uart_slave_rx/div_cnt [4]),
+	.I1(\u_uart_slave/u_uart_slave_rx/div_cnt [5]),
+	.F(\u_uart_slave/u_uart_slave_rx/n97_6 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n97_s2 .INIT=4'h8;
+LUT2 \u_uart_slave/u_uart_slave_rx/n100_s2  (
+	.I0(\u_uart_slave/u_uart_slave_rx/div_cnt [0]),
+	.I1(\u_uart_slave/u_uart_slave_rx/div_cnt [1]),
+	.F(\u_uart_slave/u_uart_slave_rx/n100_6 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n100_s2 .INIT=4'h8;
+LUT4 \u_uart_slave/u_uart_slave_rx/n19_s3  (
+	.I0(\u_uart_slave/u_uart_slave_rx/div_cnt [10]),
+	.I1(\u_uart_slave/u_uart_slave_rx/div_cnt [11]),
+	.I2(\u_uart_slave/u_uart_slave_rx/div_cnt [12]),
+	.I3(\u_uart_slave/u_uart_slave_rx/div_cnt [13]),
+	.F(\u_uart_slave/u_uart_slave_rx/n19_7 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n19_s3 .INIT=16'h0001;
+LUT3 \u_uart_slave/u_uart_slave_rx/n19_s4  (
+	.I0(\u_uart_slave/u_uart_slave_rx/div_cnt [14]),
+	.I1(\u_uart_slave/u_uart_slave_rx/div_cnt [15]),
+	.I2(\u_uart_slave/u_uart_slave_rx/div_cnt [23]),
+	.F(\u_uart_slave/u_uart_slave_rx/n19_8 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n19_s4 .INIT=8'h01;
+LUT4 \u_uart_slave/u_uart_slave_rx/n19_s5  (
+	.I0(\u_uart_slave/u_uart_slave_rx/div_cnt [1]),
+	.I1(\u_uart_slave/u_uart_slave_rx/div_cnt [2]),
+	.I2(\u_uart_slave/u_uart_slave_rx/div_cnt [9]),
+	.I3(\u_uart_slave/u_uart_slave_rx/div_cnt [7]),
+	.F(\u_uart_slave/u_uart_slave_rx/n19_9 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n19_s5 .INIT=16'h0100;
+LUT3 \u_uart_slave/u_uart_slave_rx/n19_s6  (
+	.I0(\u_uart_slave/u_uart_slave_rx/div_cnt [20]),
+	.I1(\u_uart_slave/u_uart_slave_rx/div_cnt [21]),
+	.I2(\u_uart_slave/u_uart_slave_rx/div_cnt [22]),
+	.F(\u_uart_slave/u_uart_slave_rx/n19_10 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n19_s6 .INIT=8'h01;
+LUT4 \u_uart_slave/u_uart_slave_rx/n19_s7  (
+	.I0(\u_uart_slave/u_uart_slave_rx/div_cnt [0]),
+	.I1(\u_uart_slave/u_uart_slave_rx/div_cnt [3]),
+	.I2(\u_uart_slave/u_uart_slave_rx/div_cnt [6]),
+	.I3(\u_uart_slave/u_uart_slave_rx/div_cnt [8]),
+	.F(\u_uart_slave/u_uart_slave_rx/n19_11 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n19_s7 .INIT=16'h0100;
+LUT4 \u_uart_slave/u_uart_slave_rx/n80_s4  (
+	.I0(\u_uart_slave/u_uart_slave_rx/div_cnt [4]),
+	.I1(\u_uart_slave/u_uart_slave_rx/div_cnt [5]),
+	.I2(\u_uart_slave/u_uart_slave_rx/div_cnt [6]),
+	.I3(\u_uart_slave/u_uart_slave_rx/div_cnt [7]),
+	.F(\u_uart_slave/u_uart_slave_rx/n80_8 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n80_s4 .INIT=16'h8000;
+LUT4 \u_uart_slave/u_uart_slave_rx/n80_s5  (
+	.I0(\u_uart_slave/u_uart_slave_rx/div_cnt [17]),
+	.I1(\u_uart_slave/u_uart_slave_rx/div_cnt [18]),
+	.I2(\u_uart_slave/u_uart_slave_rx/div_cnt [19]),
+	.I3(\u_uart_slave/u_uart_slave_rx/div_cnt [20]),
+	.F(\u_uart_slave/u_uart_slave_rx/n80_9 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n80_s5 .INIT=16'h8000;
+LUT4 \u_uart_slave/u_uart_slave_rx/n92_s4  (
+	.I0(\u_uart_slave/u_uart_slave_rx/n80_8 ),
+	.I1(\u_uart_slave/u_uart_slave_rx/n96_6 ),
+	.I2(\u_uart_slave/u_uart_slave_rx/div_cnt [8]),
+	.I3(\u_uart_slave/u_uart_slave_rx/div_cnt [9]),
+	.F(\u_uart_slave/u_uart_slave_rx/n92_9 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n92_s4 .INIT=16'h8000;
+LUT4 \u_uart_slave/u_uart_slave_rx/n101_s2  (
+	.I0(\u_uart_slave/u_uart_slave_rx/cnt_n_3_10 ),
+	.I1(\u_uart_slave/u_uart_slave_rx/div_cnt [2]),
+	.I2(\u_uart_slave/u_uart_slave_rx/div_cnt [0]),
+	.I3(\u_uart_slave/u_uart_slave_rx/div_cnt [1]),
+	.F(\u_uart_slave/u_uart_slave_rx/n101_7 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n101_s2 .INIT=16'h1444;
+LUT4 \u_uart_slave/u_uart_slave_rx/n182_s3  (
+	.I0(\u_uart_slave/u_uart_slave_rx/cnt_n [2]),
+	.I1(\u_uart_slave/u_uart_slave_rx/cnt_n [0]),
+	.I2(\u_uart_slave/u_uart_slave_rx/cnt_n [1]),
+	.I3(\u_uart_slave/u_uart_slave_rx/cnt_en ),
+	.F(\u_uart_slave/u_uart_slave_rx/n182_8 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n182_s3 .INIT=16'h6A00;
+LUT3 \u_uart_slave/u_uart_slave_rx/n87_s3  (
+	.I0(\u_uart_slave/u_uart_slave_rx/div_cnt [15]),
+	.I1(\u_uart_slave/u_uart_slave_rx/div_cnt [13]),
+	.I2(\u_uart_slave/u_uart_slave_rx/div_cnt [14]),
+	.F(\u_uart_slave/u_uart_slave_rx/n87_8 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n87_s3 .INIT=8'h80;
+LUT4 \u_uart_slave/u_uart_slave_rx/n95_s2  (
+	.I0(\u_uart_slave/u_uart_slave_rx/cnt_n_3_10 ),
+	.I1(\u_uart_slave/u_uart_slave_rx/div_cnt [8]),
+	.I2(\u_uart_slave/u_uart_slave_rx/n80_8 ),
+	.I3(\u_uart_slave/u_uart_slave_rx/n96_6 ),
+	.F(\u_uart_slave/u_uart_slave_rx/n95_7 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n95_s2 .INIT=16'h1444;
+LUT3 \u_uart_slave/u_uart_slave_rx/n96_s4  (
+	.I0(\u_uart_slave/u_uart_slave_rx/div_cnt [6]),
+	.I1(\u_uart_slave/u_uart_slave_rx/div_cnt [4]),
+	.I2(\u_uart_slave/u_uart_slave_rx/div_cnt [5]),
+	.F(\u_uart_slave/u_uart_slave_rx/n96_9 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n96_s4 .INIT=8'h80;
+LUT4 \u_uart_slave/u_uart_slave_rx/n19_s8  (
+	.I0(\u_uart_slave/u_uart_slave_rx/n19_7 ),
+	.I1(\u_uart_slave/u_uart_slave_rx/n19_8 ),
+	.I2(\u_uart_slave/u_uart_slave_rx/n19_9 ),
+	.I3(\u_uart_slave/u_uart_slave_rx/n19_6 ),
+	.F(\u_uart_slave/u_uart_slave_rx/n19_13 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n19_s8 .INIT=16'h8000;
+LUT3 \u_uart_slave/u_uart_slave_rx/n103_s2  (
+	.I0(\u_uart_slave/u_uart_slave_rx/div_cnt [0]),
+	.I1(\u_uart_slave/u_uart_slave_rx/div_end ),
+	.I2(\u_uart_slave/u_uart_slave_rx/cnt_en ),
+	.F(\u_uart_slave/u_uart_slave_rx/n103_7 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n103_s2 .INIT=8'h10;
+LUT4 \u_uart_slave/u_uart_slave_rx/n102_s2  (
+	.I0(\u_uart_slave/u_uart_slave_rx/div_end ),
+	.I1(\u_uart_slave/u_uart_slave_rx/cnt_en ),
+	.I2(\u_uart_slave/u_uart_slave_rx/div_cnt [0]),
+	.I3(\u_uart_slave/u_uart_slave_rx/div_cnt [1]),
+	.F(\u_uart_slave/u_uart_slave_rx/n102_7 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n102_s2 .INIT=16'h0440;
+LUT4 \u_uart_slave/u_uart_slave_rx/n99_s2  (
+	.I0(\u_uart_slave/u_uart_slave_rx/div_end ),
+	.I1(\u_uart_slave/u_uart_slave_rx/cnt_en ),
+	.I2(\u_uart_slave/u_uart_slave_rx/div_cnt [4]),
+	.I3(\u_uart_slave/u_uart_slave_rx/n96_6 ),
+	.F(\u_uart_slave/u_uart_slave_rx/n99_7 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n99_s2 .INIT=16'h0440;
+LUT4 \u_uart_slave/u_uart_slave_rx/n93_s2  (
+	.I0(\u_uart_slave/u_uart_slave_rx/div_end ),
+	.I1(\u_uart_slave/u_uart_slave_rx/cnt_en ),
+	.I2(\u_uart_slave/u_uart_slave_rx/div_cnt [10]),
+	.I3(\u_uart_slave/u_uart_slave_rx/n92_9 ),
+	.F(\u_uart_slave/u_uart_slave_rx/n93_7 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n93_s2 .INIT=16'h0440;
+LUT4 \u_uart_slave/u_uart_slave_rx/n90_s2  (
+	.I0(\u_uart_slave/u_uart_slave_rx/div_end ),
+	.I1(\u_uart_slave/u_uart_slave_rx/cnt_en ),
+	.I2(\u_uart_slave/u_uart_slave_rx/div_cnt [13]),
+	.I3(\u_uart_slave/u_uart_slave_rx/n80_6 ),
+	.F(\u_uart_slave/u_uart_slave_rx/n90_7 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n90_s2 .INIT=16'h0440;
+LUT4 \u_uart_slave/u_uart_slave_rx/n184_s5  (
+	.I0(\u_uart_slave/u_uart_slave_rx/cnt_n [0]),
+	.I1(\u_uart_slave/u_uart_slave_rx/n226_4 ),
+	.I2(\u_uart_slave/u_uart_slave_rx/div_end ),
+	.I3(\u_uart_slave/u_uart_slave_rx/cnt_en ),
+	.F(\u_uart_slave/u_uart_slave_rx/n184_14 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n184_s5 .INIT=16'h1A00;
+LUT2 \u_uart_slave/u_uart_slave_rx/cnt_n_3_s4  (
+	.I0(\u_uart_slave/u_uart_slave_rx/div_end ),
+	.I1(\u_uart_slave/u_uart_slave_rx/cnt_en ),
+	.F(\u_uart_slave/u_uart_slave_rx/cnt_n_3_10 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/cnt_n_3_s4 .INIT=4'hB;
+LUT4 \u_uart_slave/u_uart_slave_rx/n252_s3  (
+	.I0(\u_uart_slave/fram_end ),
+	.I1(receive_flag_4),
+	.I2(\u_uart_slave/u_uart_slave_rx/n332_4 ),
+	.I3(\u_uart_slave/u_uart_slave_rx/n332_5 ),
+	.F(\u_uart_slave/u_uart_slave_rx/n252_7 )
+);
+defparam \u_uart_slave/u_uart_slave_rx/n252_s3 .INIT=16'h6CCC;
+DFFC \u_uart_slave/u_uart_slave_rx/rx_reg_0_s0  (
+	.D(RXD_d),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_rx/rx_reg [0])
+);
+defparam \u_uart_slave/u_uart_slave_rx/rx_reg_0_s0 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_rx/div_cnt_23_s0  (
+	.D(\u_uart_slave/u_uart_slave_rx/n80_5 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_rx/div_cnt [23])
+);
+defparam \u_uart_slave/u_uart_slave_rx/div_cnt_23_s0 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_rx/div_cnt_22_s0  (
+	.D(\u_uart_slave/u_uart_slave_rx/n81_5 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_rx/div_cnt [22])
+);
+defparam \u_uart_slave/u_uart_slave_rx/div_cnt_22_s0 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_rx/div_cnt_21_s0  (
+	.D(\u_uart_slave/u_uart_slave_rx/n82_5 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_rx/div_cnt [21])
+);
+defparam \u_uart_slave/u_uart_slave_rx/div_cnt_21_s0 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_rx/div_cnt_20_s0  (
+	.D(\u_uart_slave/u_uart_slave_rx/n83_5 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_rx/div_cnt [20])
+);
+defparam \u_uart_slave/u_uart_slave_rx/div_cnt_20_s0 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_rx/div_cnt_19_s0  (
+	.D(\u_uart_slave/u_uart_slave_rx/n84_5 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_rx/div_cnt [19])
+);
+defparam \u_uart_slave/u_uart_slave_rx/div_cnt_19_s0 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_rx/div_cnt_18_s0  (
+	.D(\u_uart_slave/u_uart_slave_rx/n85_5 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_rx/div_cnt [18])
+);
+defparam \u_uart_slave/u_uart_slave_rx/div_cnt_18_s0 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_rx/div_cnt_17_s0  (
+	.D(\u_uart_slave/u_uart_slave_rx/n86_5 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_rx/div_cnt [17])
+);
+defparam \u_uart_slave/u_uart_slave_rx/div_cnt_17_s0 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_rx/div_cnt_16_s0  (
+	.D(\u_uart_slave/u_uart_slave_rx/n87_5 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_rx/div_cnt [16])
+);
+defparam \u_uart_slave/u_uart_slave_rx/div_cnt_16_s0 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_rx/div_cnt_15_s0  (
+	.D(\u_uart_slave/u_uart_slave_rx/n88_5 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_rx/div_cnt [15])
+);
+defparam \u_uart_slave/u_uart_slave_rx/div_cnt_15_s0 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_rx/div_cnt_14_s0  (
+	.D(\u_uart_slave/u_uart_slave_rx/n89_5 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_rx/div_cnt [14])
+);
+defparam \u_uart_slave/u_uart_slave_rx/div_cnt_14_s0 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_rx/div_cnt_13_s0  (
+	.D(\u_uart_slave/u_uart_slave_rx/n90_7 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_rx/div_cnt [13])
+);
+defparam \u_uart_slave/u_uart_slave_rx/div_cnt_13_s0 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_rx/div_cnt_12_s0  (
+	.D(\u_uart_slave/u_uart_slave_rx/n91_5 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_rx/div_cnt [12])
+);
+defparam \u_uart_slave/u_uart_slave_rx/div_cnt_12_s0 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_rx/div_cnt_11_s0  (
+	.D(\u_uart_slave/u_uart_slave_rx/n92_5 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_rx/div_cnt [11])
+);
+defparam \u_uart_slave/u_uart_slave_rx/div_cnt_11_s0 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_rx/div_cnt_10_s0  (
+	.D(\u_uart_slave/u_uart_slave_rx/n93_7 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_rx/div_cnt [10])
+);
+defparam \u_uart_slave/u_uart_slave_rx/div_cnt_10_s0 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_rx/div_cnt_9_s0  (
+	.D(\u_uart_slave/u_uart_slave_rx/n94_5 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_rx/div_cnt [9])
+);
+defparam \u_uart_slave/u_uart_slave_rx/div_cnt_9_s0 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_rx/div_cnt_8_s0  (
+	.D(\u_uart_slave/u_uart_slave_rx/n95_7 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_rx/div_cnt [8])
+);
+defparam \u_uart_slave/u_uart_slave_rx/div_cnt_8_s0 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_rx/div_cnt_7_s0  (
+	.D(\u_uart_slave/u_uart_slave_rx/n96_5 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_rx/div_cnt [7])
+);
+defparam \u_uart_slave/u_uart_slave_rx/div_cnt_7_s0 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_rx/div_cnt_6_s0  (
+	.D(\u_uart_slave/u_uart_slave_rx/n97_5 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_rx/div_cnt [6])
+);
+defparam \u_uart_slave/u_uart_slave_rx/div_cnt_6_s0 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_rx/div_cnt_5_s0  (
+	.D(\u_uart_slave/u_uart_slave_rx/n98_5 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_rx/div_cnt [5])
+);
+defparam \u_uart_slave/u_uart_slave_rx/div_cnt_5_s0 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_rx/div_cnt_4_s0  (
+	.D(\u_uart_slave/u_uart_slave_rx/n99_7 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_rx/div_cnt [4])
+);
+defparam \u_uart_slave/u_uart_slave_rx/div_cnt_4_s0 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_rx/div_cnt_3_s0  (
+	.D(\u_uart_slave/u_uart_slave_rx/n100_5 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_rx/div_cnt [3])
+);
+defparam \u_uart_slave/u_uart_slave_rx/div_cnt_3_s0 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_rx/div_cnt_2_s0  (
+	.D(\u_uart_slave/u_uart_slave_rx/n101_7 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_rx/div_cnt [2])
+);
+defparam \u_uart_slave/u_uart_slave_rx/div_cnt_2_s0 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_rx/div_cnt_1_s0  (
+	.D(\u_uart_slave/u_uart_slave_rx/n102_7 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_rx/div_cnt [1])
+);
+defparam \u_uart_slave/u_uart_slave_rx/div_cnt_1_s0 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_rx/div_cnt_0_s0  (
+	.D(\u_uart_slave/u_uart_slave_rx/n103_7 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_rx/div_cnt [0])
+);
+defparam \u_uart_slave/u_uart_slave_rx/div_cnt_0_s0 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_rx/div_end_s0  (
+	.D(\u_uart_slave/u_uart_slave_rx/n19_13 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_rx/div_end )
+);
+defparam \u_uart_slave/u_uart_slave_rx/div_end_s0 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_rx/shift_flag_s0  (
+	.D(\u_uart_slave/u_uart_slave_rx/n149_3 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_rx/shift_flag )
+);
+defparam \u_uart_slave/u_uart_slave_rx/shift_flag_s0 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_rx/rx_fram_end_s0  (
+	.D(\u_uart_slave/u_uart_slave_rx/n226_3 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/fram_end )
+);
+defparam \u_uart_slave/u_uart_slave_rx/rx_fram_end_s0 .INIT=1'b0;
+DFFCE \u_uart_slave/u_uart_slave_rx/shift_data_rx_9_s0  (
+	.D(\u_uart_slave/u_uart_slave_rx/shift_data_rx [8]),
+	.CLK(SCLK_d),
+	.CE(\u_uart_slave/u_uart_slave_rx/shift_flag ),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_rx/shift_data_rx [9])
+);
+defparam \u_uart_slave/u_uart_slave_rx/shift_data_rx_9_s0 .INIT=1'b0;
+DFFCE \u_uart_slave/u_uart_slave_rx/shift_data_rx_8_s0  (
+	.D(\u_uart_slave/u_uart_slave_rx/shift_data_rx [7]),
+	.CLK(SCLK_d),
+	.CE(\u_uart_slave/u_uart_slave_rx/shift_flag ),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_rx/shift_data_rx [8])
+);
+defparam \u_uart_slave/u_uart_slave_rx/shift_data_rx_8_s0 .INIT=1'b0;
+DFFCE \u_uart_slave/u_uart_slave_rx/shift_data_rx_7_s0  (
+	.D(\u_uart_slave/u_uart_slave_rx/shift_data_rx [6]),
+	.CLK(SCLK_d),
+	.CE(\u_uart_slave/u_uart_slave_rx/shift_flag ),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_rx/shift_data_rx [7])
+);
+defparam \u_uart_slave/u_uart_slave_rx/shift_data_rx_7_s0 .INIT=1'b0;
+DFFCE \u_uart_slave/u_uart_slave_rx/shift_data_rx_6_s0  (
+	.D(\u_uart_slave/u_uart_slave_rx/shift_data_rx [5]),
+	.CLK(SCLK_d),
+	.CE(\u_uart_slave/u_uart_slave_rx/shift_flag ),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_rx/shift_data_rx [6])
+);
+defparam \u_uart_slave/u_uart_slave_rx/shift_data_rx_6_s0 .INIT=1'b0;
+DFFCE \u_uart_slave/u_uart_slave_rx/shift_data_rx_5_s0  (
+	.D(\u_uart_slave/u_uart_slave_rx/shift_data_rx [4]),
+	.CLK(SCLK_d),
+	.CE(\u_uart_slave/u_uart_slave_rx/shift_flag ),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_rx/shift_data_rx [5])
+);
+defparam \u_uart_slave/u_uart_slave_rx/shift_data_rx_5_s0 .INIT=1'b0;
+DFFCE \u_uart_slave/u_uart_slave_rx/shift_data_rx_4_s0  (
+	.D(\u_uart_slave/u_uart_slave_rx/shift_data_rx [3]),
+	.CLK(SCLK_d),
+	.CE(\u_uart_slave/u_uart_slave_rx/shift_flag ),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_rx/shift_data_rx [4])
+);
+defparam \u_uart_slave/u_uart_slave_rx/shift_data_rx_4_s0 .INIT=1'b0;
+DFFCE \u_uart_slave/u_uart_slave_rx/shift_data_rx_3_s0  (
+	.D(\u_uart_slave/u_uart_slave_rx/shift_data_rx [2]),
+	.CLK(SCLK_d),
+	.CE(\u_uart_slave/u_uart_slave_rx/shift_flag ),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_rx/shift_data_rx [3])
+);
+defparam \u_uart_slave/u_uart_slave_rx/shift_data_rx_3_s0 .INIT=1'b0;
+DFFCE \u_uart_slave/u_uart_slave_rx/shift_data_rx_2_s0  (
+	.D(\u_uart_slave/u_uart_slave_rx/shift_data_rx [1]),
+	.CLK(SCLK_d),
+	.CE(\u_uart_slave/u_uart_slave_rx/shift_flag ),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_rx/shift_data_rx [2])
+);
+defparam \u_uart_slave/u_uart_slave_rx/shift_data_rx_2_s0 .INIT=1'b0;
+DFFCE \u_uart_slave/u_uart_slave_rx/shift_data_rx_1_s0  (
+	.D(\u_uart_slave/u_uart_slave_rx/shift_data_rx [0]),
+	.CLK(SCLK_d),
+	.CE(\u_uart_slave/u_uart_slave_rx/shift_flag ),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_rx/shift_data_rx [1])
+);
+defparam \u_uart_slave/u_uart_slave_rx/shift_data_rx_1_s0 .INIT=1'b0;
+DFFCE \u_uart_slave/u_uart_slave_rx/shift_data_rx_0_s0  (
+	.D(RXD_d),
+	.CLK(SCLK_d),
+	.CE(\u_uart_slave/u_uart_slave_rx/shift_flag ),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_rx/shift_data_rx [0])
+);
+defparam \u_uart_slave/u_uart_slave_rx/shift_data_rx_0_s0 .INIT=1'b0;
+DFFCE \u_uart_slave/u_uart_slave_rx/data_rx_7_s0  (
+	.D(\u_uart_slave/u_uart_slave_rx/shift_data_rx [9]),
+	.CLK(SCLK_d),
+	.CE(\u_uart_slave/u_uart_slave_rx/n226_3 ),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/trans_data [7])
+);
+defparam \u_uart_slave/u_uart_slave_rx/data_rx_7_s0 .INIT=1'b0;
+DFFCE \u_uart_slave/u_uart_slave_rx/data_rx_6_s0  (
+	.D(\u_uart_slave/u_uart_slave_rx/shift_data_rx [8]),
+	.CLK(SCLK_d),
+	.CE(\u_uart_slave/u_uart_slave_rx/n226_3 ),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/trans_data [6])
+);
+defparam \u_uart_slave/u_uart_slave_rx/data_rx_6_s0 .INIT=1'b0;
+DFFCE \u_uart_slave/u_uart_slave_rx/data_rx_5_s0  (
+	.D(\u_uart_slave/u_uart_slave_rx/shift_data_rx [7]),
+	.CLK(SCLK_d),
+	.CE(\u_uart_slave/u_uart_slave_rx/n226_3 ),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/trans_data [5])
+);
+defparam \u_uart_slave/u_uart_slave_rx/data_rx_5_s0 .INIT=1'b0;
+DFFCE \u_uart_slave/u_uart_slave_rx/data_rx_4_s0  (
+	.D(\u_uart_slave/u_uart_slave_rx/shift_data_rx [6]),
+	.CLK(SCLK_d),
+	.CE(\u_uart_slave/u_uart_slave_rx/n226_3 ),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/trans_data [4])
+);
+defparam \u_uart_slave/u_uart_slave_rx/data_rx_4_s0 .INIT=1'b0;
+DFFCE \u_uart_slave/u_uart_slave_rx/data_rx_3_s0  (
+	.D(\u_uart_slave/u_uart_slave_rx/shift_data_rx [5]),
+	.CLK(SCLK_d),
+	.CE(\u_uart_slave/u_uart_slave_rx/n226_3 ),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/trans_data [3])
+);
+defparam \u_uart_slave/u_uart_slave_rx/data_rx_3_s0 .INIT=1'b0;
+DFFCE \u_uart_slave/u_uart_slave_rx/data_rx_2_s0  (
+	.D(\u_uart_slave/u_uart_slave_rx/shift_data_rx [4]),
+	.CLK(SCLK_d),
+	.CE(\u_uart_slave/u_uart_slave_rx/n226_3 ),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/trans_data [2])
+);
+defparam \u_uart_slave/u_uart_slave_rx/data_rx_2_s0 .INIT=1'b0;
+DFFCE \u_uart_slave/u_uart_slave_rx/data_rx_1_s0  (
+	.D(\u_uart_slave/u_uart_slave_rx/shift_data_rx [3]),
+	.CLK(SCLK_d),
+	.CE(\u_uart_slave/u_uart_slave_rx/n226_3 ),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/trans_data [1])
+);
+defparam \u_uart_slave/u_uart_slave_rx/data_rx_1_s0 .INIT=1'b0;
+DFFCE \u_uart_slave/u_uart_slave_rx/data_rx_0_s0  (
+	.D(\u_uart_slave/u_uart_slave_rx/shift_data_rx [2]),
+	.CLK(SCLK_d),
+	.CE(\u_uart_slave/u_uart_slave_rx/n226_3 ),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/trans_data [0])
+);
+defparam \u_uart_slave/u_uart_slave_rx/data_rx_0_s0 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_rx/rx_reg_1_s0  (
+	.D(\u_uart_slave/u_uart_slave_rx/rx_reg [0]),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_rx/rx_reg [1])
+);
+defparam \u_uart_slave/u_uart_slave_rx/rx_reg_1_s0 .INIT=1'b0;
+DFFCE \u_uart_slave/u_uart_slave_rx/cnt_en_s1  (
+	.D(\u_uart_slave/u_uart_slave_rx/n23_6 ),
+	.CLK(SCLK_d),
+	.CE(\u_uart_slave/u_uart_slave_rx/cnt_en_8 ),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_rx/cnt_en )
+);
+defparam \u_uart_slave/u_uart_slave_rx/cnt_en_s1 .INIT=1'b0;
+DFFCE \u_uart_slave/u_uart_slave_rx/cnt_n_3_s1  (
+	.D(\u_uart_slave/u_uart_slave_rx/n181_5 ),
+	.CLK(SCLK_d),
+	.CE(\u_uart_slave/u_uart_slave_rx/cnt_n_3_10 ),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_rx/cnt_n [3])
+);
+defparam \u_uart_slave/u_uart_slave_rx/cnt_n_3_s1 .INIT=1'b0;
+DFFCE \u_uart_slave/u_uart_slave_rx/cnt_n_2_s1  (
+	.D(\u_uart_slave/u_uart_slave_rx/n182_8 ),
+	.CLK(SCLK_d),
+	.CE(\u_uart_slave/u_uart_slave_rx/cnt_n_3_10 ),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_rx/cnt_n [2])
+);
+defparam \u_uart_slave/u_uart_slave_rx/cnt_n_2_s1 .INIT=1'b0;
+DFFCE \u_uart_slave/u_uart_slave_rx/cnt_n_1_s1  (
+	.D(\u_uart_slave/u_uart_slave_rx/n183_5 ),
+	.CLK(SCLK_d),
+	.CE(\u_uart_slave/u_uart_slave_rx/cnt_n_3_10 ),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_rx/cnt_n [1])
+);
+defparam \u_uart_slave/u_uart_slave_rx/cnt_n_1_s1 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_rx/cnt_n_0_s3  (
+	.D(\u_uart_slave/u_uart_slave_rx/n184_14 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_rx/cnt_n [0])
+);
+defparam \u_uart_slave/u_uart_slave_rx/cnt_n_0_s3 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_rx/receive_flag_s2  (
+	.D(\u_uart_slave/u_uart_slave_rx/n252_7 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(receive_flag_4)
+);
+defparam \u_uart_slave/u_uart_slave_rx/receive_flag_s2 .INIT=1'b0;
+INV \u_uart_slave/u_uart_slave_rx/n28_s2  (
+	.I(RSTN_d),
+	.O(\u_uart_slave/n28_6 )
+);
+LUT3 \u_uart_slave/u_uart_slave_tx/n209_s28  (
+	.I0(\u_uart_slave/u_uart_slave_tx/shift_data [4]),
+	.I1(\u_uart_slave/u_uart_slave_tx/shift_data [5]),
+	.I2(\u_uart_slave/u_uart_slave_tx/bit_num [0]),
+	.F(\u_uart_slave/u_uart_slave_tx/n209_25 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n209_s28 .INIT=8'hCA;
+LUT3 \u_uart_slave/u_uart_slave_tx/n209_s29  (
+	.I0(\u_uart_slave/u_uart_slave_tx/shift_data [6]),
+	.I1(\u_uart_slave/u_uart_slave_tx/shift_data [7]),
+	.I2(\u_uart_slave/u_uart_slave_tx/bit_num [0]),
+	.F(\u_uart_slave/u_uart_slave_tx/n209_26 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n209_s29 .INIT=8'hCA;
+LUT3 \u_uart_slave/u_uart_slave_tx/n26_s0  (
+	.I0(\u_uart_slave/u_uart_slave_tx/n26_4 ),
+	.I1(\u_uart_slave/u_uart_slave_tx/n26_5 ),
+	.I2(\u_uart_slave/u_uart_slave_tx/n26_6 ),
+	.F(\u_uart_slave/u_uart_slave_tx/n26_3 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n26_s0 .INIT=8'h80;
+LUT3 \u_uart_slave/u_uart_slave_tx/n165_s0  (
+	.I0(\u_uart_slave/u_uart_slave_tx/n26_4 ),
+	.I1(\u_uart_slave/u_uart_slave_tx/n26_5 ),
+	.I2(\u_uart_slave/u_uart_slave_tx/n165_4 ),
+	.F(\u_uart_slave/u_uart_slave_tx/n165_3 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n165_s0 .INIT=8'h80;
+LUT3 \u_uart_slave/u_uart_slave_tx/n209_s31  (
+	.I0(\u_uart_slave/u_uart_slave_tx/shift_data [2]),
+	.I1(\u_uart_slave/u_uart_slave_tx/shift_data [3]),
+	.I2(\u_uart_slave/u_uart_slave_tx/bit_num [0]),
+	.F(\u_uart_slave/u_uart_slave_tx/n209_34 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n209_s31 .INIT=8'hCA;
+LUT3 \u_uart_slave/u_uart_slave_tx/busy_n_s3  (
+	.I0(\u_uart_slave/u_uart_slave_tx/div_end ),
+	.I1(\u_uart_slave/u_uart_slave_tx/busy_n_9 ),
+	.I2(\u_uart_slave/fram_end ),
+	.F(\u_uart_slave/u_uart_slave_tx/busy_n_8 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/busy_n_s3 .INIT=8'hF8;
+LUT4 \u_uart_slave/u_uart_slave_tx/n218_s1  (
+	.I0(\u_uart_slave/u_uart_slave_tx/bit_num [3]),
+	.I1(\u_uart_slave/u_uart_slave_tx/bit_num [0]),
+	.I2(\u_uart_slave/u_uart_slave_tx/bit_num [1]),
+	.I3(\u_uart_slave/u_uart_slave_tx/bit_num [2]),
+	.F(\u_uart_slave/u_uart_slave_tx/n218_5 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n218_s1 .INIT=16'hFC02;
+LUT4 \u_uart_slave/u_uart_slave_tx/n143_s1  (
+	.I0(\u_uart_slave/u_uart_slave_tx/cnt_n [0]),
+	.I1(\u_uart_slave/u_uart_slave_tx/cnt_n [1]),
+	.I2(\u_uart_slave/u_uart_slave_tx/cnt_n [2]),
+	.I3(\u_uart_slave/u_uart_slave_tx/n144_6 ),
+	.F(\u_uart_slave/u_uart_slave_tx/n143_5 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n143_s1 .INIT=16'h7800;
+LUT4 \u_uart_slave/u_uart_slave_tx/n103_s1  (
+	.I0(\u_uart_slave/u_uart_slave_tx/div_cnt [0]),
+	.I1(\u_uart_slave/u_uart_slave_tx/div_cnt [1]),
+	.I2(\u_uart_slave/u_uart_slave_tx/div_cnt [2]),
+	.I3(\u_uart_slave/u_uart_slave_tx/cnt_n_3_9 ),
+	.F(\u_uart_slave/u_uart_slave_tx/n103_5 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n103_s1 .INIT=16'h7800;
+LUT4 \u_uart_slave/u_uart_slave_tx/n100_s1  (
+	.I0(\u_uart_slave/u_uart_slave_tx/div_cnt [4]),
+	.I1(\u_uart_slave/u_uart_slave_tx/n101_8 ),
+	.I2(\u_uart_slave/u_uart_slave_tx/div_cnt [5]),
+	.I3(\u_uart_slave/u_uart_slave_tx/cnt_n_3_9 ),
+	.F(\u_uart_slave/u_uart_slave_tx/n100_5 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n100_s1 .INIT=16'h7800;
+LUT4 \u_uart_slave/u_uart_slave_tx/n98_s1  (
+	.I0(\u_uart_slave/u_uart_slave_tx/div_cnt [6]),
+	.I1(\u_uart_slave/u_uart_slave_tx/n99_9 ),
+	.I2(\u_uart_slave/u_uart_slave_tx/div_cnt [7]),
+	.I3(\u_uart_slave/u_uart_slave_tx/cnt_n_3_9 ),
+	.F(\u_uart_slave/u_uart_slave_tx/n98_5 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n98_s1 .INIT=16'h7800;
+LUT4 \u_uart_slave/u_uart_slave_tx/n97_s1  (
+	.I0(\u_uart_slave/u_uart_slave_tx/n97_6 ),
+	.I1(\u_uart_slave/u_uart_slave_tx/n99_9 ),
+	.I2(\u_uart_slave/u_uart_slave_tx/div_cnt [8]),
+	.I3(\u_uart_slave/u_uart_slave_tx/cnt_n_3_9 ),
+	.F(\u_uart_slave/u_uart_slave_tx/n97_5 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n97_s1 .INIT=16'h7800;
+LUT4 \u_uart_slave/u_uart_slave_tx/n95_s1  (
+	.I0(\u_uart_slave/u_uart_slave_tx/div_cnt [9]),
+	.I1(\u_uart_slave/u_uart_slave_tx/n96_6 ),
+	.I2(\u_uart_slave/u_uart_slave_tx/div_cnt [10]),
+	.I3(\u_uart_slave/u_uart_slave_tx/cnt_n_3_9 ),
+	.F(\u_uart_slave/u_uart_slave_tx/n95_5 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n95_s1 .INIT=16'h7800;
+LUT4 \u_uart_slave/u_uart_slave_tx/n93_s1  (
+	.I0(\u_uart_slave/u_uart_slave_tx/div_cnt [11]),
+	.I1(\u_uart_slave/u_uart_slave_tx/n94_6 ),
+	.I2(\u_uart_slave/u_uart_slave_tx/div_cnt [12]),
+	.I3(\u_uart_slave/u_uart_slave_tx/cnt_n_3_9 ),
+	.F(\u_uart_slave/u_uart_slave_tx/n93_5 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n93_s1 .INIT=16'h7800;
+LUT4 \u_uart_slave/u_uart_slave_tx/n91_s1  (
+	.I0(\u_uart_slave/u_uart_slave_tx/div_cnt [13]),
+	.I1(\u_uart_slave/u_uart_slave_tx/n92_6 ),
+	.I2(\u_uart_slave/u_uart_slave_tx/div_cnt [14]),
+	.I3(\u_uart_slave/u_uart_slave_tx/cnt_n_3_9 ),
+	.F(\u_uart_slave/u_uart_slave_tx/n91_5 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n91_s1 .INIT=16'h7800;
+LUT4 \u_uart_slave/u_uart_slave_tx/n90_s1  (
+	.I0(\u_uart_slave/u_uart_slave_tx/n92_6 ),
+	.I1(\u_uart_slave/u_uart_slave_tx/n90_6 ),
+	.I2(\u_uart_slave/u_uart_slave_tx/div_cnt [15]),
+	.I3(\u_uart_slave/u_uart_slave_tx/cnt_n_3_9 ),
+	.F(\u_uart_slave/u_uart_slave_tx/n90_5 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n90_s1 .INIT=16'h7800;
+LUT4 \u_uart_slave/u_uart_slave_tx/n89_s1  (
+	.I0(\u_uart_slave/u_uart_slave_tx/n92_6 ),
+	.I1(\u_uart_slave/u_uart_slave_tx/n89_8 ),
+	.I2(\u_uart_slave/u_uart_slave_tx/div_cnt [16]),
+	.I3(\u_uart_slave/u_uart_slave_tx/cnt_n_3_9 ),
+	.F(\u_uart_slave/u_uart_slave_tx/n89_5 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n89_s1 .INIT=16'h7800;
+LUT4 \u_uart_slave/u_uart_slave_tx/n88_s1  (
+	.I0(\u_uart_slave/u_uart_slave_tx/n92_6 ),
+	.I1(\u_uart_slave/u_uart_slave_tx/n88_6 ),
+	.I2(\u_uart_slave/u_uart_slave_tx/div_cnt [17]),
+	.I3(\u_uart_slave/u_uart_slave_tx/cnt_n_3_9 ),
+	.F(\u_uart_slave/u_uart_slave_tx/n88_5 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n88_s1 .INIT=16'h7800;
+LUT4 \u_uart_slave/u_uart_slave_tx/n87_s1  (
+	.I0(\u_uart_slave/u_uart_slave_tx/n92_6 ),
+	.I1(\u_uart_slave/u_uart_slave_tx/n87_6 ),
+	.I2(\u_uart_slave/u_uart_slave_tx/div_cnt [18]),
+	.I3(\u_uart_slave/u_uart_slave_tx/cnt_n_3_9 ),
+	.F(\u_uart_slave/u_uart_slave_tx/n87_5 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n87_s1 .INIT=16'h7800;
+LUT4 \u_uart_slave/u_uart_slave_tx/n86_s1  (
+	.I0(\u_uart_slave/u_uart_slave_tx/n92_6 ),
+	.I1(\u_uart_slave/u_uart_slave_tx/n86_6 ),
+	.I2(\u_uart_slave/u_uart_slave_tx/div_cnt [19]),
+	.I3(\u_uart_slave/u_uart_slave_tx/cnt_n_3_9 ),
+	.F(\u_uart_slave/u_uart_slave_tx/n86_5 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n86_s1 .INIT=16'h7800;
+LUT4 \u_uart_slave/u_uart_slave_tx/n85_s1  (
+	.I0(\u_uart_slave/u_uart_slave_tx/n92_6 ),
+	.I1(\u_uart_slave/u_uart_slave_tx/n85_6 ),
+	.I2(\u_uart_slave/u_uart_slave_tx/div_cnt [20]),
+	.I3(\u_uart_slave/u_uart_slave_tx/cnt_n_3_9 ),
+	.F(\u_uart_slave/u_uart_slave_tx/n85_5 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n85_s1 .INIT=16'h7800;
+LUT4 \u_uart_slave/u_uart_slave_tx/n84_s1  (
+	.I0(\u_uart_slave/u_uart_slave_tx/n92_6 ),
+	.I1(\u_uart_slave/u_uart_slave_tx/n84_6 ),
+	.I2(\u_uart_slave/u_uart_slave_tx/div_cnt [21]),
+	.I3(\u_uart_slave/u_uart_slave_tx/cnt_n_3_9 ),
+	.F(\u_uart_slave/u_uart_slave_tx/n84_5 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n84_s1 .INIT=16'h7800;
+LUT4 \u_uart_slave/u_uart_slave_tx/n83_s1  (
+	.I0(\u_uart_slave/u_uart_slave_tx/n92_6 ),
+	.I1(\u_uart_slave/u_uart_slave_tx/n83_9 ),
+	.I2(\u_uart_slave/u_uart_slave_tx/div_cnt [22]),
+	.I3(\u_uart_slave/u_uart_slave_tx/cnt_n_3_9 ),
+	.F(\u_uart_slave/u_uart_slave_tx/n83_5 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n83_s1 .INIT=16'h7800;
+LUT4 \u_uart_slave/u_uart_slave_tx/n82_s1  (
+	.I0(\u_uart_slave/u_uart_slave_tx/n92_6 ),
+	.I1(\u_uart_slave/u_uart_slave_tx/n82_6 ),
+	.I2(\u_uart_slave/u_uart_slave_tx/div_cnt [23]),
+	.I3(\u_uart_slave/u_uart_slave_tx/cnt_n_3_9 ),
+	.F(\u_uart_slave/u_uart_slave_tx/n82_5 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n82_s1 .INIT=16'h7800;
+LUT2 \u_uart_slave/u_uart_slave_tx/n209_s30  (
+	.I0(\u_uart_slave/u_uart_slave_tx/shift_data [1]),
+	.I1(\u_uart_slave/u_uart_slave_tx/bit_num [0]),
+	.F(\u_uart_slave/u_uart_slave_tx/n209_36 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n209_s30 .INIT=4'hB;
+LUT4 \u_uart_slave/u_uart_slave_tx/n216_s1  (
+	.I0(\u_uart_slave/u_uart_slave_tx/n216_6 ),
+	.I1(\u_uart_slave/u_uart_slave_tx/n220_6 ),
+	.I2(\u_uart_slave/u_uart_slave_tx/bit_num [3]),
+	.I3(\u_uart_slave/u_uart_slave_tx/n209_32 ),
+	.F(\u_uart_slave/u_uart_slave_tx/n216_5 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n216_s1 .INIT=16'h8F88;
+LUT2 \u_uart_slave/u_uart_slave_tx/n219_s1  (
+	.I0(\u_uart_slave/u_uart_slave_tx/bit_num [0]),
+	.I1(\u_uart_slave/u_uart_slave_tx/bit_num [1]),
+	.F(\u_uart_slave/u_uart_slave_tx/n219_5 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n219_s1 .INIT=4'h9;
+LUT4 \u_uart_slave/u_uart_slave_tx/n217_s1  (
+	.I0(\u_uart_slave/u_uart_slave_tx/bit_num [0]),
+	.I1(\u_uart_slave/u_uart_slave_tx/bit_num [1]),
+	.I2(\u_uart_slave/u_uart_slave_tx/bit_num [2]),
+	.I3(\u_uart_slave/u_uart_slave_tx/bit_num [3]),
+	.F(\u_uart_slave/u_uart_slave_tx/n217_5 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n217_s1 .INIT=16'hFE01;
+LUT3 \u_uart_slave/u_uart_slave_tx/n26_s1  (
+	.I0(\u_uart_slave/u_uart_slave_tx/n26_7 ),
+	.I1(\u_uart_slave/u_uart_slave_tx/n26_8 ),
+	.I2(\u_uart_slave/u_uart_slave_tx/n26_9 ),
+	.F(\u_uart_slave/u_uart_slave_tx/n26_4 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n26_s1 .INIT=8'h80;
+LUT3 \u_uart_slave/u_uart_slave_tx/n26_s2  (
+	.I0(\u_uart_slave/u_uart_slave_tx/div_cnt [1]),
+	.I1(\u_uart_slave/u_uart_slave_tx/div_cnt [2]),
+	.I2(\u_uart_slave/u_uart_slave_tx/n26_10 ),
+	.F(\u_uart_slave/u_uart_slave_tx/n26_5 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n26_s2 .INIT=8'h10;
+LUT4 \u_uart_slave/u_uart_slave_tx/n26_s3  (
+	.I0(\u_uart_slave/u_uart_slave_tx/div_cnt [0]),
+	.I1(\u_uart_slave/u_uart_slave_tx/div_cnt [3]),
+	.I2(\u_uart_slave/u_uart_slave_tx/div_cnt [6]),
+	.I3(\u_uart_slave/u_uart_slave_tx/n26_11 ),
+	.F(\u_uart_slave/u_uart_slave_tx/n26_6 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n26_s3 .INIT=16'h0100;
+LUT4 \u_uart_slave/u_uart_slave_tx/n165_s1  (
+	.I0(\u_uart_slave/u_uart_slave_tx/div_cnt [5]),
+	.I1(\u_uart_slave/u_uart_slave_tx/div_cnt [8]),
+	.I2(\u_uart_slave/u_uart_slave_tx/n97_6 ),
+	.I3(\u_uart_slave/u_uart_slave_tx/n165_5 ),
+	.F(\u_uart_slave/u_uart_slave_tx/n165_4 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n165_s1 .INIT=16'h1000;
+LUT2 \u_uart_slave/u_uart_slave_tx/cnt_n_3_s4  (
+	.I0(\u_uart_slave/u_uart_slave_tx/div_end ),
+	.I1(\u_uart_slave/u_uart_slave_tx/busy_n ),
+	.F(\u_uart_slave/u_uart_slave_tx/cnt_n_3_9 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/cnt_n_3_s4 .INIT=4'h4;
+LUT4 \u_uart_slave/u_uart_slave_tx/busy_n_s4  (
+	.I0(\u_uart_slave/u_uart_slave_tx/cnt_n [0]),
+	.I1(\u_uart_slave/u_uart_slave_tx/cnt_n [2]),
+	.I2(\u_uart_slave/u_uart_slave_tx/cnt_n [1]),
+	.I3(\u_uart_slave/u_uart_slave_tx/cnt_n [3]),
+	.F(\u_uart_slave/u_uart_slave_tx/busy_n_9 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/busy_n_s4 .INIT=16'h1000;
+LUT2 \u_uart_slave/u_uart_slave_tx/n220_s2  (
+	.I0(\u_uart_slave/u_uart_slave_tx/bit_num [1]),
+	.I1(\u_uart_slave/u_uart_slave_tx/bit_num [2]),
+	.F(\u_uart_slave/u_uart_slave_tx/n220_6 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n220_s2 .INIT=4'h1;
+LUT2 \u_uart_slave/u_uart_slave_tx/n144_s2  (
+	.I0(\u_uart_slave/fram_end ),
+	.I1(\u_uart_slave/u_uart_slave_tx/busy_n ),
+	.F(\u_uart_slave/u_uart_slave_tx/n144_6 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n144_s2 .INIT=4'h4;
+LUT4 \u_uart_slave/u_uart_slave_tx/n142_s2  (
+	.I0(\u_uart_slave/u_uart_slave_tx/cnt_n [0]),
+	.I1(\u_uart_slave/u_uart_slave_tx/cnt_n [1]),
+	.I2(\u_uart_slave/u_uart_slave_tx/cnt_n [2]),
+	.I3(\u_uart_slave/u_uart_slave_tx/cnt_n [3]),
+	.F(\u_uart_slave/u_uart_slave_tx/n142_6 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n142_s2 .INIT=16'h7F80;
+LUT3 \u_uart_slave/u_uart_slave_tx/n102_s2  (
+	.I0(\u_uart_slave/u_uart_slave_tx/div_cnt [0]),
+	.I1(\u_uart_slave/u_uart_slave_tx/div_cnt [1]),
+	.I2(\u_uart_slave/u_uart_slave_tx/div_cnt [2]),
+	.F(\u_uart_slave/u_uart_slave_tx/n102_6 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n102_s2 .INIT=8'h80;
+LUT2 \u_uart_slave/u_uart_slave_tx/n97_s2  (
+	.I0(\u_uart_slave/u_uart_slave_tx/div_cnt [6]),
+	.I1(\u_uart_slave/u_uart_slave_tx/div_cnt [7]),
+	.F(\u_uart_slave/u_uart_slave_tx/n97_6 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n97_s2 .INIT=4'h8;
+LUT3 \u_uart_slave/u_uart_slave_tx/n96_s2  (
+	.I0(\u_uart_slave/u_uart_slave_tx/n102_6 ),
+	.I1(\u_uart_slave/u_uart_slave_tx/n99_7 ),
+	.I2(\u_uart_slave/u_uart_slave_tx/n96_7 ),
+	.F(\u_uart_slave/u_uart_slave_tx/n96_6 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n96_s2 .INIT=8'h80;
+LUT4 \u_uart_slave/u_uart_slave_tx/n94_s2  (
+	.I0(\u_uart_slave/u_uart_slave_tx/n102_6 ),
+	.I1(\u_uart_slave/u_uart_slave_tx/n99_7 ),
+	.I2(\u_uart_slave/u_uart_slave_tx/n96_7 ),
+	.I3(\u_uart_slave/u_uart_slave_tx/n94_7 ),
+	.F(\u_uart_slave/u_uart_slave_tx/n94_6 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n94_s2 .INIT=16'h8000;
+LUT4 \u_uart_slave/u_uart_slave_tx/n92_s2  (
+	.I0(\u_uart_slave/u_uart_slave_tx/n102_6 ),
+	.I1(\u_uart_slave/u_uart_slave_tx/n99_7 ),
+	.I2(\u_uart_slave/u_uart_slave_tx/n96_7 ),
+	.I3(\u_uart_slave/u_uart_slave_tx/n92_7 ),
+	.F(\u_uart_slave/u_uart_slave_tx/n92_6 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n92_s2 .INIT=16'h8000;
+LUT2 \u_uart_slave/u_uart_slave_tx/n90_s2  (
+	.I0(\u_uart_slave/u_uart_slave_tx/div_cnt [13]),
+	.I1(\u_uart_slave/u_uart_slave_tx/div_cnt [14]),
+	.F(\u_uart_slave/u_uart_slave_tx/n90_6 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n90_s2 .INIT=4'h8;
+LUT4 \u_uart_slave/u_uart_slave_tx/n88_s2  (
+	.I0(\u_uart_slave/u_uart_slave_tx/div_cnt [13]),
+	.I1(\u_uart_slave/u_uart_slave_tx/div_cnt [14]),
+	.I2(\u_uart_slave/u_uart_slave_tx/div_cnt [15]),
+	.I3(\u_uart_slave/u_uart_slave_tx/div_cnt [16]),
+	.F(\u_uart_slave/u_uart_slave_tx/n88_6 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n88_s2 .INIT=16'h8000;
+LUT2 \u_uart_slave/u_uart_slave_tx/n87_s2  (
+	.I0(\u_uart_slave/u_uart_slave_tx/div_cnt [17]),
+	.I1(\u_uart_slave/u_uart_slave_tx/n88_6 ),
+	.F(\u_uart_slave/u_uart_slave_tx/n87_6 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n87_s2 .INIT=4'h8;
+LUT3 \u_uart_slave/u_uart_slave_tx/n86_s2  (
+	.I0(\u_uart_slave/u_uart_slave_tx/div_cnt [17]),
+	.I1(\u_uart_slave/u_uart_slave_tx/div_cnt [18]),
+	.I2(\u_uart_slave/u_uart_slave_tx/n88_6 ),
+	.F(\u_uart_slave/u_uart_slave_tx/n86_6 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n86_s2 .INIT=8'h80;
+LUT4 \u_uart_slave/u_uart_slave_tx/n85_s2  (
+	.I0(\u_uart_slave/u_uart_slave_tx/div_cnt [17]),
+	.I1(\u_uart_slave/u_uart_slave_tx/div_cnt [18]),
+	.I2(\u_uart_slave/u_uart_slave_tx/div_cnt [19]),
+	.I3(\u_uart_slave/u_uart_slave_tx/n88_6 ),
+	.F(\u_uart_slave/u_uart_slave_tx/n85_6 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n85_s2 .INIT=16'h8000;
+LUT3 \u_uart_slave/u_uart_slave_tx/n84_s2  (
+	.I0(\u_uart_slave/u_uart_slave_tx/div_cnt [17]),
+	.I1(\u_uart_slave/u_uart_slave_tx/n88_6 ),
+	.I2(\u_uart_slave/u_uart_slave_tx/n84_7 ),
+	.F(\u_uart_slave/u_uart_slave_tx/n84_6 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n84_s2 .INIT=8'h80;
+LUT4 \u_uart_slave/u_uart_slave_tx/n82_s2  (
+	.I0(\u_uart_slave/u_uart_slave_tx/div_cnt [22]),
+	.I1(\u_uart_slave/u_uart_slave_tx/n88_6 ),
+	.I2(\u_uart_slave/u_uart_slave_tx/n84_7 ),
+	.I3(\u_uart_slave/u_uart_slave_tx/n83_7 ),
+	.F(\u_uart_slave/u_uart_slave_tx/n82_6 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n82_s2 .INIT=16'h8000;
+LUT4 \u_uart_slave/u_uart_slave_tx/n216_s2  (
+	.I0(\u_uart_slave/u_uart_slave_tx/shift_data [8]),
+	.I1(\u_uart_slave/u_uart_slave_tx/shift_data [9]),
+	.I2(\u_uart_slave/u_uart_slave_tx/bit_num [3]),
+	.I3(\u_uart_slave/u_uart_slave_tx/bit_num [0]),
+	.F(\u_uart_slave/u_uart_slave_tx/n216_6 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n216_s2 .INIT=16'hC0AF;
+LUT4 \u_uart_slave/u_uart_slave_tx/n26_s4  (
+	.I0(\u_uart_slave/u_uart_slave_tx/div_cnt [17]),
+	.I1(\u_uart_slave/u_uart_slave_tx/div_cnt [18]),
+	.I2(\u_uart_slave/u_uart_slave_tx/div_cnt [19]),
+	.I3(\u_uart_slave/u_uart_slave_tx/div_cnt [20]),
+	.F(\u_uart_slave/u_uart_slave_tx/n26_7 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n26_s4 .INIT=16'h0001;
+LUT4 \u_uart_slave/u_uart_slave_tx/n26_s5  (
+	.I0(\u_uart_slave/u_uart_slave_tx/div_cnt [21]),
+	.I1(\u_uart_slave/u_uart_slave_tx/div_cnt [22]),
+	.I2(\u_uart_slave/u_uart_slave_tx/div_cnt [23]),
+	.I3(\u_uart_slave/u_uart_slave_tx/busy_n ),
+	.F(\u_uart_slave/u_uart_slave_tx/n26_8 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n26_s5 .INIT=16'h0100;
+LUT4 \u_uart_slave/u_uart_slave_tx/n26_s6  (
+	.I0(\u_uart_slave/u_uart_slave_tx/div_cnt [13]),
+	.I1(\u_uart_slave/u_uart_slave_tx/div_cnt [14]),
+	.I2(\u_uart_slave/u_uart_slave_tx/div_cnt [15]),
+	.I3(\u_uart_slave/u_uart_slave_tx/div_cnt [16]),
+	.F(\u_uart_slave/u_uart_slave_tx/n26_9 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n26_s6 .INIT=16'h0001;
+LUT4 \u_uart_slave/u_uart_slave_tx/n26_s7  (
+	.I0(\u_uart_slave/u_uart_slave_tx/div_cnt [9]),
+	.I1(\u_uart_slave/u_uart_slave_tx/div_cnt [10]),
+	.I2(\u_uart_slave/u_uart_slave_tx/div_cnt [11]),
+	.I3(\u_uart_slave/u_uart_slave_tx/div_cnt [12]),
+	.F(\u_uart_slave/u_uart_slave_tx/n26_10 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n26_s7 .INIT=16'h0001;
+LUT4 \u_uart_slave/u_uart_slave_tx/n26_s8  (
+	.I0(\u_uart_slave/u_uart_slave_tx/div_cnt [4]),
+	.I1(\u_uart_slave/u_uart_slave_tx/div_cnt [5]),
+	.I2(\u_uart_slave/u_uart_slave_tx/div_cnt [7]),
+	.I3(\u_uart_slave/u_uart_slave_tx/div_cnt [8]),
+	.F(\u_uart_slave/u_uart_slave_tx/n26_11 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n26_s8 .INIT=16'h8000;
+LUT3 \u_uart_slave/u_uart_slave_tx/n165_s2  (
+	.I0(\u_uart_slave/u_uart_slave_tx/div_cnt [0]),
+	.I1(\u_uart_slave/u_uart_slave_tx/div_cnt [3]),
+	.I2(\u_uart_slave/u_uart_slave_tx/div_cnt [4]),
+	.F(\u_uart_slave/u_uart_slave_tx/n165_5 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n165_s2 .INIT=8'h80;
+LUT3 \u_uart_slave/u_uart_slave_tx/n99_s3  (
+	.I0(\u_uart_slave/u_uart_slave_tx/div_cnt [3]),
+	.I1(\u_uart_slave/u_uart_slave_tx/div_cnt [4]),
+	.I2(\u_uart_slave/u_uart_slave_tx/div_cnt [5]),
+	.F(\u_uart_slave/u_uart_slave_tx/n99_7 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n99_s3 .INIT=8'h80;
+LUT3 \u_uart_slave/u_uart_slave_tx/n96_s3  (
+	.I0(\u_uart_slave/u_uart_slave_tx/div_cnt [6]),
+	.I1(\u_uart_slave/u_uart_slave_tx/div_cnt [7]),
+	.I2(\u_uart_slave/u_uart_slave_tx/div_cnt [8]),
+	.F(\u_uart_slave/u_uart_slave_tx/n96_7 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n96_s3 .INIT=8'h80;
+LUT2 \u_uart_slave/u_uart_slave_tx/n94_s3  (
+	.I0(\u_uart_slave/u_uart_slave_tx/div_cnt [9]),
+	.I1(\u_uart_slave/u_uart_slave_tx/div_cnt [10]),
+	.F(\u_uart_slave/u_uart_slave_tx/n94_7 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n94_s3 .INIT=4'h8;
+LUT4 \u_uart_slave/u_uart_slave_tx/n92_s3  (
+	.I0(\u_uart_slave/u_uart_slave_tx/div_cnt [9]),
+	.I1(\u_uart_slave/u_uart_slave_tx/div_cnt [10]),
+	.I2(\u_uart_slave/u_uart_slave_tx/div_cnt [11]),
+	.I3(\u_uart_slave/u_uart_slave_tx/div_cnt [12]),
+	.F(\u_uart_slave/u_uart_slave_tx/n92_7 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n92_s3 .INIT=16'h8000;
+LUT3 \u_uart_slave/u_uart_slave_tx/n84_s3  (
+	.I0(\u_uart_slave/u_uart_slave_tx/div_cnt [18]),
+	.I1(\u_uart_slave/u_uart_slave_tx/div_cnt [19]),
+	.I2(\u_uart_slave/u_uart_slave_tx/div_cnt [20]),
+	.F(\u_uart_slave/u_uart_slave_tx/n84_7 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n84_s3 .INIT=8'h80;
+LUT2 \u_uart_slave/u_uart_slave_tx/n83_s3  (
+	.I0(\u_uart_slave/u_uart_slave_tx/div_cnt [17]),
+	.I1(\u_uart_slave/u_uart_slave_tx/div_cnt [21]),
+	.F(\u_uart_slave/u_uart_slave_tx/n83_7 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n83_s3 .INIT=4'h8;
+LUT4 \u_uart_slave/u_uart_slave_tx/n220_s3  (
+	.I0(\u_uart_slave/u_uart_slave_tx/bit_num [1]),
+	.I1(\u_uart_slave/u_uart_slave_tx/bit_num [2]),
+	.I2(\u_uart_slave/u_uart_slave_tx/bit_num [3]),
+	.I3(\u_uart_slave/u_uart_slave_tx/bit_num [0]),
+	.F(\u_uart_slave/u_uart_slave_tx/n220_8 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n220_s3 .INIT=16'h00FE;
+LUT4 \u_uart_slave/u_uart_slave_tx/n83_s4  (
+	.I0(\u_uart_slave/u_uart_slave_tx/n88_6 ),
+	.I1(\u_uart_slave/u_uart_slave_tx/n84_7 ),
+	.I2(\u_uart_slave/u_uart_slave_tx/div_cnt [17]),
+	.I3(\u_uart_slave/u_uart_slave_tx/div_cnt [21]),
+	.F(\u_uart_slave/u_uart_slave_tx/n83_9 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n83_s4 .INIT=16'h8000;
+LUT3 \u_uart_slave/u_uart_slave_tx/n89_s3  (
+	.I0(\u_uart_slave/u_uart_slave_tx/div_cnt [15]),
+	.I1(\u_uart_slave/u_uart_slave_tx/div_cnt [13]),
+	.I2(\u_uart_slave/u_uart_slave_tx/div_cnt [14]),
+	.F(\u_uart_slave/u_uart_slave_tx/n89_8 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n89_s3 .INIT=8'h80;
+LUT3 \u_uart_slave/u_uart_slave_tx/n142_s3  (
+	.I0(\u_uart_slave/u_uart_slave_tx/n142_6 ),
+	.I1(\u_uart_slave/fram_end ),
+	.I2(\u_uart_slave/u_uart_slave_tx/busy_n ),
+	.F(\u_uart_slave/u_uart_slave_tx/n142_8 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n142_s3 .INIT=8'h20;
+LUT4 \u_uart_slave/u_uart_slave_tx/n144_s3  (
+	.I0(\u_uart_slave/u_uart_slave_tx/cnt_n [0]),
+	.I1(\u_uart_slave/u_uart_slave_tx/cnt_n [1]),
+	.I2(\u_uart_slave/fram_end ),
+	.I3(\u_uart_slave/u_uart_slave_tx/busy_n ),
+	.F(\u_uart_slave/u_uart_slave_tx/n144_8 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n144_s3 .INIT=16'h0600;
+LUT4 \u_uart_slave/u_uart_slave_tx/n99_s4  (
+	.I0(\u_uart_slave/u_uart_slave_tx/n102_6 ),
+	.I1(\u_uart_slave/u_uart_slave_tx/div_cnt [3]),
+	.I2(\u_uart_slave/u_uart_slave_tx/div_cnt [4]),
+	.I3(\u_uart_slave/u_uart_slave_tx/div_cnt [5]),
+	.F(\u_uart_slave/u_uart_slave_tx/n99_9 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n99_s4 .INIT=16'h8000;
+LUT4 \u_uart_slave/u_uart_slave_tx/n101_s3  (
+	.I0(\u_uart_slave/u_uart_slave_tx/div_cnt [3]),
+	.I1(\u_uart_slave/u_uart_slave_tx/div_cnt [0]),
+	.I2(\u_uart_slave/u_uart_slave_tx/div_cnt [1]),
+	.I3(\u_uart_slave/u_uart_slave_tx/div_cnt [2]),
+	.F(\u_uart_slave/u_uart_slave_tx/n101_8 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n101_s3 .INIT=16'h8000;
+LUT4 \u_uart_slave/u_uart_slave_tx/n92_s4  (
+	.I0(\u_uart_slave/u_uart_slave_tx/div_cnt [13]),
+	.I1(\u_uart_slave/u_uart_slave_tx/n92_6 ),
+	.I2(\u_uart_slave/u_uart_slave_tx/div_end ),
+	.I3(\u_uart_slave/u_uart_slave_tx/busy_n ),
+	.F(\u_uart_slave/u_uart_slave_tx/n92_9 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n92_s4 .INIT=16'h0600;
+LUT4 \u_uart_slave/u_uart_slave_tx/n94_s4  (
+	.I0(\u_uart_slave/u_uart_slave_tx/div_cnt [11]),
+	.I1(\u_uart_slave/u_uart_slave_tx/n94_6 ),
+	.I2(\u_uart_slave/u_uart_slave_tx/div_end ),
+	.I3(\u_uart_slave/u_uart_slave_tx/busy_n ),
+	.F(\u_uart_slave/u_uart_slave_tx/n94_9 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n94_s4 .INIT=16'h0600;
+LUT4 \u_uart_slave/u_uart_slave_tx/n96_s4  (
+	.I0(\u_uart_slave/u_uart_slave_tx/div_cnt [9]),
+	.I1(\u_uart_slave/u_uart_slave_tx/n96_6 ),
+	.I2(\u_uart_slave/u_uart_slave_tx/div_end ),
+	.I3(\u_uart_slave/u_uart_slave_tx/busy_n ),
+	.F(\u_uart_slave/u_uart_slave_tx/n96_9 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n96_s4 .INIT=16'h0600;
+LUT4 \u_uart_slave/u_uart_slave_tx/n99_s5  (
+	.I0(\u_uart_slave/u_uart_slave_tx/div_cnt [6]),
+	.I1(\u_uart_slave/u_uart_slave_tx/n99_9 ),
+	.I2(\u_uart_slave/u_uart_slave_tx/div_end ),
+	.I3(\u_uart_slave/u_uart_slave_tx/busy_n ),
+	.F(\u_uart_slave/u_uart_slave_tx/n99_11 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n99_s5 .INIT=16'h0600;
+LUT4 \u_uart_slave/u_uart_slave_tx/n101_s4  (
+	.I0(\u_uart_slave/u_uart_slave_tx/div_cnt [4]),
+	.I1(\u_uart_slave/u_uart_slave_tx/n101_8 ),
+	.I2(\u_uart_slave/u_uart_slave_tx/div_end ),
+	.I3(\u_uart_slave/u_uart_slave_tx/busy_n ),
+	.F(\u_uart_slave/u_uart_slave_tx/n101_10 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n101_s4 .INIT=16'h0600;
+LUT4 \u_uart_slave/u_uart_slave_tx/n102_s3  (
+	.I0(\u_uart_slave/u_uart_slave_tx/div_cnt [3]),
+	.I1(\u_uart_slave/u_uart_slave_tx/n102_6 ),
+	.I2(\u_uart_slave/u_uart_slave_tx/div_end ),
+	.I3(\u_uart_slave/u_uart_slave_tx/busy_n ),
+	.F(\u_uart_slave/u_uart_slave_tx/n102_8 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n102_s3 .INIT=16'h0600;
+LUT4 \u_uart_slave/u_uart_slave_tx/n104_s2  (
+	.I0(\u_uart_slave/u_uart_slave_tx/div_cnt [0]),
+	.I1(\u_uart_slave/u_uart_slave_tx/div_cnt [1]),
+	.I2(\u_uart_slave/u_uart_slave_tx/div_end ),
+	.I3(\u_uart_slave/u_uart_slave_tx/busy_n ),
+	.F(\u_uart_slave/u_uart_slave_tx/n104_7 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n104_s2 .INIT=16'h0600;
+LUT3 \u_uart_slave/u_uart_slave_tx/n105_s2  (
+	.I0(\u_uart_slave/u_uart_slave_tx/div_cnt [0]),
+	.I1(\u_uart_slave/u_uart_slave_tx/div_end ),
+	.I2(\u_uart_slave/u_uart_slave_tx/busy_n ),
+	.F(\u_uart_slave/u_uart_slave_tx/n105_7 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n105_s2 .INIT=8'h10;
+LUT4 \u_uart_slave/u_uart_slave_tx/n145_s3  (
+	.I0(\u_uart_slave/u_uart_slave_tx/cnt_n [0]),
+	.I1(\u_uart_slave/fram_end ),
+	.I2(\u_uart_slave/u_uart_slave_tx/busy_n ),
+	.I3(\u_uart_slave/u_uart_slave_tx/div_end ),
+	.F(\u_uart_slave/u_uart_slave_tx/n145_8 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/n145_s3 .INIT=16'h1020;
+LUT3 \u_uart_slave/u_uart_slave_tx/cnt_n_3_s6  (
+	.I0(\u_uart_slave/fram_end ),
+	.I1(\u_uart_slave/u_uart_slave_tx/busy_n ),
+	.I2(\u_uart_slave/u_uart_slave_tx/div_end ),
+	.F(\u_uart_slave/u_uart_slave_tx/cnt_n_3_13 )
+);
+defparam \u_uart_slave/u_uart_slave_tx/cnt_n_3_s6 .INIT=8'hFB;
+DFFC \u_uart_slave/u_uart_slave_tx/div_end_s0  (
+	.D(\u_uart_slave/u_uart_slave_tx/n26_3 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_tx/div_end )
+);
+defparam \u_uart_slave/u_uart_slave_tx/div_end_s0 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_tx/div_cnt_23_s0  (
+	.D(\u_uart_slave/u_uart_slave_tx/n82_5 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_tx/div_cnt [23])
+);
+defparam \u_uart_slave/u_uart_slave_tx/div_cnt_23_s0 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_tx/div_cnt_22_s0  (
+	.D(\u_uart_slave/u_uart_slave_tx/n83_5 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_tx/div_cnt [22])
+);
+defparam \u_uart_slave/u_uart_slave_tx/div_cnt_22_s0 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_tx/div_cnt_21_s0  (
+	.D(\u_uart_slave/u_uart_slave_tx/n84_5 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_tx/div_cnt [21])
+);
+defparam \u_uart_slave/u_uart_slave_tx/div_cnt_21_s0 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_tx/div_cnt_20_s0  (
+	.D(\u_uart_slave/u_uart_slave_tx/n85_5 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_tx/div_cnt [20])
+);
+defparam \u_uart_slave/u_uart_slave_tx/div_cnt_20_s0 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_tx/div_cnt_19_s0  (
+	.D(\u_uart_slave/u_uart_slave_tx/n86_5 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_tx/div_cnt [19])
+);
+defparam \u_uart_slave/u_uart_slave_tx/div_cnt_19_s0 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_tx/div_cnt_18_s0  (
+	.D(\u_uart_slave/u_uart_slave_tx/n87_5 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_tx/div_cnt [18])
+);
+defparam \u_uart_slave/u_uart_slave_tx/div_cnt_18_s0 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_tx/div_cnt_17_s0  (
+	.D(\u_uart_slave/u_uart_slave_tx/n88_5 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_tx/div_cnt [17])
+);
+defparam \u_uart_slave/u_uart_slave_tx/div_cnt_17_s0 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_tx/div_cnt_16_s0  (
+	.D(\u_uart_slave/u_uart_slave_tx/n89_5 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_tx/div_cnt [16])
+);
+defparam \u_uart_slave/u_uart_slave_tx/div_cnt_16_s0 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_tx/div_cnt_15_s0  (
+	.D(\u_uart_slave/u_uart_slave_tx/n90_5 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_tx/div_cnt [15])
+);
+defparam \u_uart_slave/u_uart_slave_tx/div_cnt_15_s0 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_tx/div_cnt_14_s0  (
+	.D(\u_uart_slave/u_uart_slave_tx/n91_5 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_tx/div_cnt [14])
+);
+defparam \u_uart_slave/u_uart_slave_tx/div_cnt_14_s0 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_tx/div_cnt_13_s0  (
+	.D(\u_uart_slave/u_uart_slave_tx/n92_9 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_tx/div_cnt [13])
+);
+defparam \u_uart_slave/u_uart_slave_tx/div_cnt_13_s0 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_tx/div_cnt_12_s0  (
+	.D(\u_uart_slave/u_uart_slave_tx/n93_5 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_tx/div_cnt [12])
+);
+defparam \u_uart_slave/u_uart_slave_tx/div_cnt_12_s0 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_tx/div_cnt_11_s0  (
+	.D(\u_uart_slave/u_uart_slave_tx/n94_9 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_tx/div_cnt [11])
+);
+defparam \u_uart_slave/u_uart_slave_tx/div_cnt_11_s0 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_tx/div_cnt_10_s0  (
+	.D(\u_uart_slave/u_uart_slave_tx/n95_5 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_tx/div_cnt [10])
+);
+defparam \u_uart_slave/u_uart_slave_tx/div_cnt_10_s0 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_tx/div_cnt_9_s0  (
+	.D(\u_uart_slave/u_uart_slave_tx/n96_9 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_tx/div_cnt [9])
+);
+defparam \u_uart_slave/u_uart_slave_tx/div_cnt_9_s0 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_tx/div_cnt_8_s0  (
+	.D(\u_uart_slave/u_uart_slave_tx/n97_5 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_tx/div_cnt [8])
+);
+defparam \u_uart_slave/u_uart_slave_tx/div_cnt_8_s0 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_tx/div_cnt_7_s0  (
+	.D(\u_uart_slave/u_uart_slave_tx/n98_5 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_tx/div_cnt [7])
+);
+defparam \u_uart_slave/u_uart_slave_tx/div_cnt_7_s0 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_tx/div_cnt_6_s0  (
+	.D(\u_uart_slave/u_uart_slave_tx/n99_11 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_tx/div_cnt [6])
+);
+defparam \u_uart_slave/u_uart_slave_tx/div_cnt_6_s0 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_tx/div_cnt_5_s0  (
+	.D(\u_uart_slave/u_uart_slave_tx/n100_5 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_tx/div_cnt [5])
+);
+defparam \u_uart_slave/u_uart_slave_tx/div_cnt_5_s0 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_tx/div_cnt_4_s0  (
+	.D(\u_uart_slave/u_uart_slave_tx/n101_10 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_tx/div_cnt [4])
+);
+defparam \u_uart_slave/u_uart_slave_tx/div_cnt_4_s0 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_tx/div_cnt_3_s0  (
+	.D(\u_uart_slave/u_uart_slave_tx/n102_8 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_tx/div_cnt [3])
+);
+defparam \u_uart_slave/u_uart_slave_tx/div_cnt_3_s0 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_tx/div_cnt_2_s0  (
+	.D(\u_uart_slave/u_uart_slave_tx/n103_5 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_tx/div_cnt [2])
+);
+defparam \u_uart_slave/u_uart_slave_tx/div_cnt_2_s0 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_tx/div_cnt_1_s0  (
+	.D(\u_uart_slave/u_uart_slave_tx/n104_7 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_tx/div_cnt [1])
+);
+defparam \u_uart_slave/u_uart_slave_tx/div_cnt_1_s0 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_tx/div_cnt_0_s0  (
+	.D(\u_uart_slave/u_uart_slave_tx/n105_7 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_tx/div_cnt [0])
+);
+defparam \u_uart_slave/u_uart_slave_tx/div_cnt_0_s0 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_tx/shift_flag_s0  (
+	.D(\u_uart_slave/u_uart_slave_tx/n165_3 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_tx/shift_flag )
+);
+defparam \u_uart_slave/u_uart_slave_tx/shift_flag_s0 .INIT=1'b0;
+DFFCE \u_uart_slave/u_uart_slave_tx/shift_data_9_s0  (
+	.D(\u_uart_slave/trans_data [7]),
+	.CLK(SCLK_d),
+	.CE(\u_uart_slave/fram_end ),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_tx/shift_data [9])
+);
+defparam \u_uart_slave/u_uart_slave_tx/shift_data_9_s0 .INIT=1'b0;
+DFFCE \u_uart_slave/u_uart_slave_tx/shift_data_8_s0  (
+	.D(\u_uart_slave/trans_data [6]),
+	.CLK(SCLK_d),
+	.CE(\u_uart_slave/fram_end ),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_tx/shift_data [8])
+);
+defparam \u_uart_slave/u_uart_slave_tx/shift_data_8_s0 .INIT=1'b0;
+DFFCE \u_uart_slave/u_uart_slave_tx/shift_data_7_s0  (
+	.D(\u_uart_slave/trans_data [5]),
+	.CLK(SCLK_d),
+	.CE(\u_uart_slave/fram_end ),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_tx/shift_data [7])
+);
+defparam \u_uart_slave/u_uart_slave_tx/shift_data_7_s0 .INIT=1'b0;
+DFFCE \u_uart_slave/u_uart_slave_tx/shift_data_6_s0  (
+	.D(\u_uart_slave/trans_data [4]),
+	.CLK(SCLK_d),
+	.CE(\u_uart_slave/fram_end ),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_tx/shift_data [6])
+);
+defparam \u_uart_slave/u_uart_slave_tx/shift_data_6_s0 .INIT=1'b0;
+DFFCE \u_uart_slave/u_uart_slave_tx/shift_data_5_s0  (
+	.D(\u_uart_slave/trans_data [3]),
+	.CLK(SCLK_d),
+	.CE(\u_uart_slave/fram_end ),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_tx/shift_data [5])
+);
+defparam \u_uart_slave/u_uart_slave_tx/shift_data_5_s0 .INIT=1'b0;
+DFFCE \u_uart_slave/u_uart_slave_tx/shift_data_4_s0  (
+	.D(\u_uart_slave/trans_data [2]),
+	.CLK(SCLK_d),
+	.CE(\u_uart_slave/fram_end ),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_tx/shift_data [4])
+);
+defparam \u_uart_slave/u_uart_slave_tx/shift_data_4_s0 .INIT=1'b0;
+DFFCE \u_uart_slave/u_uart_slave_tx/shift_data_3_s0  (
+	.D(\u_uart_slave/trans_data [1]),
+	.CLK(SCLK_d),
+	.CE(\u_uart_slave/fram_end ),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_tx/shift_data [3])
+);
+defparam \u_uart_slave/u_uart_slave_tx/shift_data_3_s0 .INIT=1'b0;
+DFFCE \u_uart_slave/u_uart_slave_tx/shift_data_2_s0  (
+	.D(\u_uart_slave/trans_data [0]),
+	.CLK(SCLK_d),
+	.CE(\u_uart_slave/fram_end ),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_tx/shift_data [2])
+);
+defparam \u_uart_slave/u_uart_slave_tx/shift_data_2_s0 .INIT=1'b0;
+DFFCE \u_uart_slave/u_uart_slave_tx/shift_data_1_s0  (
+	.D(VCC),
+	.CLK(SCLK_d),
+	.CE(\u_uart_slave/fram_end ),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_tx/shift_data [1])
+);
+defparam \u_uart_slave/u_uart_slave_tx/shift_data_1_s0 .INIT=1'b0;
+DFFPE \u_uart_slave/u_uart_slave_tx/bit_num_3_s0  (
+	.D(\u_uart_slave/u_uart_slave_tx/n217_5 ),
+	.CLK(SCLK_d),
+	.CE(\u_uart_slave/u_uart_slave_tx/shift_flag ),
+	.PRESET(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_tx/bit_num [3])
+);
+defparam \u_uart_slave/u_uart_slave_tx/bit_num_3_s0 .INIT=1'b1;
+DFFCE \u_uart_slave/u_uart_slave_tx/bit_num_2_s0  (
+	.D(\u_uart_slave/u_uart_slave_tx/n218_5 ),
+	.CLK(SCLK_d),
+	.CE(\u_uart_slave/u_uart_slave_tx/shift_flag ),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_tx/bit_num [2])
+);
+defparam \u_uart_slave/u_uart_slave_tx/bit_num_2_s0 .INIT=1'b0;
+DFFPE \u_uart_slave/u_uart_slave_tx/bit_num_1_s0  (
+	.D(\u_uart_slave/u_uart_slave_tx/n219_5 ),
+	.CLK(SCLK_d),
+	.CE(\u_uart_slave/u_uart_slave_tx/shift_flag ),
+	.PRESET(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_tx/bit_num [1])
+);
+defparam \u_uart_slave/u_uart_slave_tx/bit_num_1_s0 .INIT=1'b1;
+DFFCE \u_uart_slave/u_uart_slave_tx/bit_num_0_s0  (
+	.D(\u_uart_slave/u_uart_slave_tx/n220_8 ),
+	.CLK(SCLK_d),
+	.CE(\u_uart_slave/u_uart_slave_tx/shift_flag ),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_tx/bit_num [0])
+);
+defparam \u_uart_slave/u_uart_slave_tx/bit_num_0_s0 .INIT=1'b0;
+DFFPE \u_uart_slave/u_uart_slave_tx/tx_reg_s0  (
+	.D(\u_uart_slave/u_uart_slave_tx/n216_5 ),
+	.CLK(SCLK_d),
+	.CE(\u_uart_slave/u_uart_slave_tx/shift_flag ),
+	.PRESET(\u_uart_slave/n28_6 ),
+	.Q(TXD_d)
+);
+defparam \u_uart_slave/u_uart_slave_tx/tx_reg_s0 .INIT=1'b1;
+DFFCE \u_uart_slave/u_uart_slave_tx/cnt_n_3_s1  (
+	.D(\u_uart_slave/u_uart_slave_tx/n142_8 ),
+	.CLK(SCLK_d),
+	.CE(\u_uart_slave/u_uart_slave_tx/cnt_n_3_13 ),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_tx/cnt_n [3])
+);
+defparam \u_uart_slave/u_uart_slave_tx/cnt_n_3_s1 .INIT=1'b0;
+DFFCE \u_uart_slave/u_uart_slave_tx/cnt_n_2_s1  (
+	.D(\u_uart_slave/u_uart_slave_tx/n143_5 ),
+	.CLK(SCLK_d),
+	.CE(\u_uart_slave/u_uart_slave_tx/cnt_n_3_13 ),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_tx/cnt_n [2])
+);
+defparam \u_uart_slave/u_uart_slave_tx/cnt_n_2_s1 .INIT=1'b0;
+DFFCE \u_uart_slave/u_uart_slave_tx/cnt_n_1_s1  (
+	.D(\u_uart_slave/u_uart_slave_tx/n144_8 ),
+	.CLK(SCLK_d),
+	.CE(\u_uart_slave/u_uart_slave_tx/cnt_n_3_13 ),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_tx/cnt_n [1])
+);
+defparam \u_uart_slave/u_uart_slave_tx/cnt_n_1_s1 .INIT=1'b0;
+DFFCE \u_uart_slave/u_uart_slave_tx/busy_n_s1  (
+	.D(\u_uart_slave/fram_end ),
+	.CLK(SCLK_d),
+	.CE(\u_uart_slave/u_uart_slave_tx/busy_n_8 ),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_tx/busy_n )
+);
+defparam \u_uart_slave/u_uart_slave_tx/busy_n_s1 .INIT=1'b0;
+DFFC \u_uart_slave/u_uart_slave_tx/cnt_n_0_s3  (
+	.D(\u_uart_slave/u_uart_slave_tx/n145_8 ),
+	.CLK(SCLK_d),
+	.CLEAR(\u_uart_slave/n28_6 ),
+	.Q(\u_uart_slave/u_uart_slave_tx/cnt_n [0])
+);
+defparam \u_uart_slave/u_uart_slave_tx/cnt_n_0_s3 .INIT=1'b0;
+MUX2_LUT5 \u_uart_slave/u_uart_slave_tx/n209_s27  (
+	.I0(\u_uart_slave/u_uart_slave_tx/n209_25 ),
+	.I1(\u_uart_slave/u_uart_slave_tx/n209_26 ),
+	.S0(\u_uart_slave/u_uart_slave_tx/bit_num [1]),
+	.O(\u_uart_slave/u_uart_slave_tx/n209_28 )
+);
+MUX2_LUT5 \u_uart_slave/u_uart_slave_tx/n209_s26  (
+	.I0(\u_uart_slave/u_uart_slave_tx/n209_36 ),
+	.I1(\u_uart_slave/u_uart_slave_tx/n209_34 ),
+	.S0(\u_uart_slave/u_uart_slave_tx/bit_num [1]),
+	.O(\u_uart_slave/u_uart_slave_tx/n209_30 )
+);
+MUX2_LUT6 \u_uart_slave/u_uart_slave_tx/n209_s23  (
+	.I0(\u_uart_slave/u_uart_slave_tx/n209_30 ),
+	.I1(\u_uart_slave/u_uart_slave_tx/n209_28 ),
+	.S0(\u_uart_slave/u_uart_slave_tx/bit_num [2]),
+	.O(\u_uart_slave/u_uart_slave_tx/n209_32 )
+);
+endmodule

@@ -1,0 +1,14 @@
+[General]
+ipc_version=4
+file=uart_master
+module=UART_MASTER_Top
+target_device=gw1n4b-011
+type=uart_master
+version=1.0
+
+[Config]
+DISABLE_IO_INSERTION=true
+LANG=0
+Synthesis_tool=GowinSynthesis
+UART_BAUD_RATE=115200
+UART_MASTER_SYSCLK=50

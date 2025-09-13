@@ -1,0 +1,38 @@
+[
+ {
+  "InstFile" : "C:/Users/fjbur/OneDrive/Documentos/gowin00_examples/Gowin_UART_Master_RefDesign/project/gw_uart_master/src/gw_uart_master.v",
+  "InstLine" : 6,
+  "InstName" : "gw_uart_master",
+  "ModuleFile" : "C:/Users/fjbur/OneDrive/Documentos/gowin00_examples/Gowin_UART_Master_RefDesign/project/gw_uart_master/src/gw_uart_master.v",
+  "ModuleLine" : 6,
+  "ModuleName" : "gw_uart_master",
+  "SubInsts" : [
+   {
+    "InstFile" : "C:/Users/fjbur/OneDrive/Documentos/gowin00_examples/Gowin_UART_Master_RefDesign/project/gw_uart_master/src/gw_uart_master.v",
+    "InstLine" : 66,
+    "InstName" : "your_instance_name",
+    "ModuleFile" : "C:/Users/fjbur/OneDrive/Documentos/gowin00_examples/Gowin_UART_Master_RefDesign/project/gw_uart_master/src/gowin_rpll/gowin_rpll.v",
+    "ModuleLine" : 9,
+    "ModuleName" : "Gowin_rPLL"
+   },
+   {
+    "InstFile" : "C:/Users/fjbur/OneDrive/Documentos/gowin00_examples/Gowin_UART_Master_RefDesign/project/gw_uart_master/src/gw_uart_master.v",
+    "InstLine" : 145,
+    "InstName" : "u_UART_MASTER_Top",
+    "ModuleFile" : "C:/Users/fjbur/OneDrive/Documentos/gowin00_examples/Gowin_UART_Master_RefDesign/project/gw_uart_master/src/uart_master/uart_master.v",
+    "ModuleLine" : 1416,
+    "ModuleName" : "UART_MASTER_Top",
+    "SubInsts" : [
+     {
+      "InstFile" : "C:/Users/fjbur/OneDrive/Documentos/gowin00_examples/Gowin_UART_Master_RefDesign/project/gw_uart_master/src/uart_master/uart_master.v",
+      "InstLine" : 1461,
+      "InstName" : "i4",
+      "ModuleFile" : "C:/Users/fjbur/OneDrive/Documentos/gowin00_examples/Gowin_UART_Master_RefDesign/project/gw_uart_master/src/uart_master/uart_master.v",
+      "ModuleLine" : 10,
+      "ModuleName" : "~uart_master.UART_MASTER_Top"
+     }
+    ]
+   }
+  ]
+ }
+]

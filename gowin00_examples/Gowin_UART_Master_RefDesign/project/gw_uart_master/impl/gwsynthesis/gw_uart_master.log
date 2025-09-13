@@ -1,0 +1,56 @@
+GowinSynthesis start
+Running parser ...
+Analyzing Verilog file 'C:\Users\fjbur\OneDrive\Documentos\gowin00_examples\Gowin_UART_Master_RefDesign\project\gw_uart_master\src\gowin_rpll\gowin_rpll.v'
+Analyzing Verilog file 'C:\Users\fjbur\OneDrive\Documentos\gowin00_examples\Gowin_UART_Master_RefDesign\project\gw_uart_master\src\gw_uart_master.v'
+Analyzing Verilog file 'C:\Users\fjbur\OneDrive\Documentos\gowin00_examples\Gowin_UART_Master_RefDesign\project\gw_uart_master\src\uart_master\uart_master.v'
+Analyzing Verilog file 'C:\Gowin\Gowin_V1.9.11.03_Education_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_crc32.v'
+Analyzing Verilog file 'C:\Gowin\Gowin_V1.9.11.03_Education_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_match.v'
+Analyzing included file 'C:\Gowin\Gowin_V1.9.11.03_Education_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_define.v'("C:\Gowin\Gowin_V1.9.11.03_Education_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_match.v":374)
+Back to file 'C:\Gowin\Gowin_V1.9.11.03_Education_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_match.v'("C:\Gowin\Gowin_V1.9.11.03_Education_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_match.v":374)
+Analyzing included file 'C:\Users\fjbur\OneDrive\Documentos\gowin00_examples\Gowin_UART_Master_RefDesign\project\gw_uart_master\impl\gwsynthesis\RTL_GAO\ao_0\gw_ao_top_define.v'("C:\Gowin\Gowin_V1.9.11.03_Education_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_match.v":374)
+Back to file 'C:\Gowin\Gowin_V1.9.11.03_Education_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_match.v'("C:\Gowin\Gowin_V1.9.11.03_Education_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_match.v":374)
+Analyzing included file 'C:\Users\fjbur\OneDrive\Documentos\gowin00_examples\Gowin_UART_Master_RefDesign\project\gw_uart_master\impl\gwsynthesis\RTL_GAO\ao_0\gw_ao_init.v'("C:\Gowin\Gowin_V1.9.11.03_Education_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_match.v":374)
+Back to file 'C:\Gowin\Gowin_V1.9.11.03_Education_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_match.v'("C:\Gowin\Gowin_V1.9.11.03_Education_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_match.v":374)
+Analyzing Verilog file 'C:\Gowin\Gowin_V1.9.11.03_Education_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_mem_ctrl.v'
+Analyzing included file 'C:\Users\fjbur\OneDrive\Documentos\gowin00_examples\Gowin_UART_Master_RefDesign\project\gw_uart_master\impl\gwsynthesis\RTL_GAO\ao_0\gw_ao_top_define.v'("C:\Gowin\Gowin_V1.9.11.03_Education_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_mem_ctrl.v":1256)
+Back to file 'C:\Gowin\Gowin_V1.9.11.03_Education_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_mem_ctrl.v'("C:\Gowin\Gowin_V1.9.11.03_Education_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_mem_ctrl.v":1256)
+Analyzing Verilog file 'C:\Gowin\Gowin_V1.9.11.03_Education_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_top.v'
+Analyzing included file 'C:\Gowin\Gowin_V1.9.11.03_Education_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_define.v'("C:\Gowin\Gowin_V1.9.11.03_Education_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_top.v":3042)
+Back to file 'C:\Gowin\Gowin_V1.9.11.03_Education_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_top.v'("C:\Gowin\Gowin_V1.9.11.03_Education_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_top.v":3042)
+Analyzing included file 'C:\Users\fjbur\OneDrive\Documentos\gowin00_examples\Gowin_UART_Master_RefDesign\project\gw_uart_master\impl\gwsynthesis\RTL_GAO\ao_0\gw_ao_top_define.v'("C:\Gowin\Gowin_V1.9.11.03_Education_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_top.v":3042)
+Back to file 'C:\Gowin\Gowin_V1.9.11.03_Education_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_top.v'("C:\Gowin\Gowin_V1.9.11.03_Education_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_top.v":3042)
+Analyzing included file 'C:\Users\fjbur\OneDrive\Documentos\gowin00_examples\Gowin_UART_Master_RefDesign\project\gw_uart_master\impl\gwsynthesis\RTL_GAO\ao_0\gw_ao_expression.v'("C:\Gowin\Gowin_V1.9.11.03_Education_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_top.v":3042)
+Back to file 'C:\Gowin\Gowin_V1.9.11.03_Education_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_top.v'("C:\Gowin\Gowin_V1.9.11.03_Education_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_top.v":3042)
+Analyzing included file 'C:\Users\fjbur\OneDrive\Documentos\gowin00_examples\Gowin_UART_Master_RefDesign\project\gw_uart_master\impl\gwsynthesis\RTL_GAO\ao_0\gw_ao_parameter.v'("C:\Gowin\Gowin_V1.9.11.03_Education_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_top.v":3042)
+Back to file 'C:\Gowin\Gowin_V1.9.11.03_Education_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_top.v'("C:\Gowin\Gowin_V1.9.11.03_Education_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_top.v":3042)
+Analyzing included file 'C:\Users\fjbur\OneDrive\Documentos\gowin00_examples\Gowin_UART_Master_RefDesign\project\gw_uart_master\impl\gwsynthesis\RTL_GAO\ao_0\gw_ao_init.v'("C:\Gowin\Gowin_V1.9.11.03_Education_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_top.v":3042)
+Back to file 'C:\Gowin\Gowin_V1.9.11.03_Education_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_top.v'("C:\Gowin\Gowin_V1.9.11.03_Education_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_top.v":3042)
+Analyzing Verilog file 'C:\Gowin\Gowin_V1.9.11.03_Education_x64\IDE\data\ipcores\GAO\GW_CON\gw_con_top.v'
+Analyzing included file 'C:\Users\fjbur\OneDrive\Documentos\gowin00_examples\Gowin_UART_Master_RefDesign\project\gw_uart_master\impl\gwsynthesis\RTL_GAO\ao_control\gw_con_top_define.v'("C:\Gowin\Gowin_V1.9.11.03_Education_x64\IDE\data\ipcores\GAO\GW_CON\gw_con_top.v":377)
+Back to file 'C:\Gowin\Gowin_V1.9.11.03_Education_x64\IDE\data\ipcores\GAO\GW_CON\gw_con_top.v'("C:\Gowin\Gowin_V1.9.11.03_Education_x64\IDE\data\ipcores\GAO\GW_CON\gw_con_top.v":377)
+Analyzing included file 'C:\Users\fjbur\OneDrive\Documentos\gowin00_examples\Gowin_UART_Master_RefDesign\project\gw_uart_master\impl\gwsynthesis\RTL_GAO\ao_control\gw_con_parameter.v'("C:\Gowin\Gowin_V1.9.11.03_Education_x64\IDE\data\ipcores\GAO\GW_CON\gw_con_top.v":377)
+Back to file 'C:\Gowin\Gowin_V1.9.11.03_Education_x64\IDE\data\ipcores\GAO\GW_CON\gw_con_top.v'("C:\Gowin\Gowin_V1.9.11.03_Education_x64\IDE\data\ipcores\GAO\GW_CON\gw_con_top.v":377)
+Analyzing Verilog file 'C:\Gowin\Gowin_V1.9.11.03_Education_x64\IDE\data\ipcores\gw_jtag.v'
+Analyzing Verilog file 'C:\Users\fjbur\OneDrive\Documentos\gowin00_examples\Gowin_UART_Master_RefDesign\project\gw_uart_master\impl\gwsynthesis\RTL_GAO\gw_gao_top.v'
+Compiling module 'gw_uart_master'("C:\Users\fjbur\OneDrive\Documentos\gowin00_examples\Gowin_UART_Master_RefDesign\project\gw_uart_master\src\gw_uart_master.v":6)
+Compiling module 'Gowin_rPLL'("C:\Users\fjbur\OneDrive\Documentos\gowin00_examples\Gowin_UART_Master_RefDesign\project\gw_uart_master\src\gowin_rpll\gowin_rpll.v":9)
+Compiling module 'UART_MASTER_Top'("C:\Users\fjbur\OneDrive\Documentos\gowin00_examples\Gowin_UART_Master_RefDesign\project\gw_uart_master\src\uart_master\uart_master.v":1416)
+Compiling module '**'("C:\Users\fjbur\OneDrive\Documentos\gowin00_examples\Gowin_UART_Master_RefDesign\project\gw_uart_master\src\uart_master\uart_master.v":1415)
+WARN  (EX1998) : Net 'I_TX_EN' does not have a driver("C:\Users\fjbur\OneDrive\Documentos\gowin00_examples\Gowin_UART_Master_RefDesign\project\gw_uart_master\src\gw_uart_master.v":26)
+WARN  (EX1998) : Net 'I_WADDR[2]' does not have a driver("C:\Users\fjbur\OneDrive\Documentos\gowin00_examples\Gowin_UART_Master_RefDesign\project\gw_uart_master\src\gw_uart_master.v":27)
+WARN  (EX1998) : Net 'I_WDATA[7]' does not have a driver("C:\Users\fjbur\OneDrive\Documentos\gowin00_examples\Gowin_UART_Master_RefDesign\project\gw_uart_master\src\gw_uart_master.v":28)
+WARN  (EX1998) : Net 'I_RX_EN' does not have a driver("C:\Users\fjbur\OneDrive\Documentos\gowin00_examples\Gowin_UART_Master_RefDesign\project\gw_uart_master\src\gw_uart_master.v":29)
+WARN  (EX1998) : Net 'I_RADDR[2]' does not have a driver("C:\Users\fjbur\OneDrive\Documentos\gowin00_examples\Gowin_UART_Master_RefDesign\project\gw_uart_master\src\gw_uart_master.v":30)
+WARN  (EX1998) : Net 'receive_flag_temp' does not have a driver("C:\Users\fjbur\OneDrive\Documentos\gowin00_examples\Gowin_UART_Master_RefDesign\project\gw_uart_master\src\gw_uart_master.v":57)
+WARN  (EX1998) : Net 'error_flag_temp' does not have a driver("C:\Users\fjbur\OneDrive\Documentos\gowin00_examples\Gowin_UART_Master_RefDesign\project\gw_uart_master\src\gw_uart_master.v":60)
+Compiling module 'gw_gao'("C:\Users\fjbur\OneDrive\Documentos\gowin00_examples\Gowin_UART_Master_RefDesign\project\gw_uart_master\impl\gwsynthesis\RTL_GAO\gw_gao_top.v":1)
+Compiling module 'GW_JTAG'("C:\Gowin\Gowin_V1.9.11.03_Education_x64\IDE\data\ipcores\gw_jtag.v":1)
+Compiling module '**'("C:\Gowin\Gowin_V1.9.11.03_Education_x64\IDE\data\ipcores\GAO\GW_CON\gw_con_top.v":377)
+Compiling module '**'("C:\Gowin\Gowin_V1.9.11.03_Education_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_top.v":3042)
+Compiling module '**'("C:\Gowin\Gowin_V1.9.11.03_Education_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_mem_ctrl.v":1256)
+Extracting RAM for identifier '**'("C:\Gowin\Gowin_V1.9.11.03_Education_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_mem_ctrl.v":1256)
+Compiling module '**'("C:\Gowin\Gowin_V1.9.11.03_Education_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_crc32.v":74)
+Compiling module '**'("C:\Gowin\Gowin_V1.9.11.03_Education_x64\IDE\data\ipcores\GAO\GW_AO_0\gw_ao_match.v":374)
+Trying to combine GAO to RTL design
+ERROR (EX0320) : Can not find GAO/GVIO specified net "u_master_sram_uart/lsr_data[7]" in netlist "gw_uart_master"("C:\Users\fjbur\OneDrive\Documentos\gowin00_examples\Gowin_UART_Master_RefDesign\project\gw_uart_master\src\gw_uart_master.v":6)
+GowinSynthesis finish

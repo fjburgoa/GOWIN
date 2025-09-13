@@ -1,0 +1,12 @@
+-d D:\IP release\uart_sram\Gowin_UART_RefDesign_For_Release_210727\gw_uart_project_gui_v198_01_211013\Gowin_UART_Master_RefDesign\project\gw_uart_slave\impl\gwsynthesis\gw_uart_slave.vg
+-p GW1N-4-LQFP144-6
+-pn GW1N-LV4LQ144C6/I5
+-cst D:\IP release\uart_sram\Gowin_UART_RefDesign_For_Release_210727\gw_uart_project_gui_v198_01_211013\Gowin_UART_Master_RefDesign\project\gw_uart_slave\src\gw_uart_slave.cst
+-cfg D:\IP release\uart_sram\Gowin_UART_RefDesign_For_Release_210727\gw_uart_project_gui_v198_01_211013\Gowin_UART_Master_RefDesign\project\gw_uart_slave\impl\pnr\device.cfg
+-sdc D:\IP release\uart_sram\Gowin_UART_RefDesign_For_Release_210727\gw_uart_project_gui_v198_01_211013\Gowin_UART_Master_RefDesign\project\gw_uart_slave\src\gw_uart_slave.sdc
+-bit
+-tr
+-ph
+-o
+-timing
+-cst_error

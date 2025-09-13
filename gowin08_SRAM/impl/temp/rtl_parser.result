@@ -1,0 +1,28 @@
+[
+ {
+  "InstFile" : "C:/Users/fjbur/OneDrive/Documentos/gowin08_SRAM/src/top.v",
+  "InstLine" : 8,
+  "InstName" : "uart_test",
+  "ModuleFile" : "C:/Users/fjbur/OneDrive/Documentos/gowin08_SRAM/src/top.v",
+  "ModuleLine" : 8,
+  "ModuleName" : "uart_test",
+  "SubInsts" : [
+   {
+    "InstFile" : "C:/Users/fjbur/OneDrive/Documentos/gowin08_SRAM/src/top.v",
+    "InstLine" : 190,
+    "InstName" : "uart_tx_inst",
+    "ModuleFile" : "C:/Users/fjbur/OneDrive/Documentos/gowin08_SRAM/src/tx.v",
+    "ModuleLine" : 1,
+    "ModuleName" : "uart_tx"
+   },
+   {
+    "InstFile" : "C:/Users/fjbur/OneDrive/Documentos/gowin08_SRAM/src/top.v",
+    "InstLine" : 202,
+    "InstName" : "MyMem",
+    "ModuleFile" : "C:/Users/fjbur/OneDrive/Documentos/gowin08_SRAM/src/gowin_sp/gowin_sp.v",
+    "ModuleLine" : 10,
+    "ModuleName" : "Gowin_SP"
+   }
+  ]
+ }
+]

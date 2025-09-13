@@ -1,0 +1,38 @@
+[
+ {
+  "InstFile" : "C:/Users/fjbur/OneDrive/Documentos/gowin00_examples/Gowin_UART_Master_RefDesign/project/gw_uart_slave/src/gw_uart_slave.v",
+  "InstLine" : 3,
+  "InstName" : "gw_uart_slave",
+  "ModuleFile" : "C:/Users/fjbur/OneDrive/Documentos/gowin00_examples/Gowin_UART_Master_RefDesign/project/gw_uart_slave/src/gw_uart_slave.v",
+  "ModuleLine" : 3,
+  "ModuleName" : "gw_uart_slave",
+  "SubInsts" : [
+   {
+    "InstFile" : "C:/Users/fjbur/OneDrive/Documentos/gowin00_examples/Gowin_UART_Master_RefDesign/project/gw_uart_slave/src/gw_uart_slave.v",
+    "InstLine" : 17,
+    "InstName" : "u_uart_slave",
+    "ModuleFile" : "C:/Users/fjbur/OneDrive/Documentos/gowin00_examples/Gowin_UART_Master_RefDesign/project/gw_uart_slave/src/uart_slave.v",
+    "ModuleLine" : 8,
+    "ModuleName" : "uart_slave",
+    "SubInsts" : [
+     {
+      "InstFile" : "C:/Users/fjbur/OneDrive/Documentos/gowin00_examples/Gowin_UART_Master_RefDesign/project/gw_uart_slave/src/uart_slave.v",
+      "InstLine" : 28,
+      "InstName" : "u_uart_slave_rx",
+      "ModuleFile" : "C:/Users/fjbur/OneDrive/Documentos/gowin00_examples/Gowin_UART_Master_RefDesign/project/gw_uart_slave/src/uart_slave.v",
+      "ModuleLine" : 52,
+      "ModuleName" : "uart_slave_rx"
+     },
+     {
+      "InstFile" : "C:/Users/fjbur/OneDrive/Documentos/gowin00_examples/Gowin_UART_Master_RefDesign/project/gw_uart_slave/src/uart_slave.v",
+      "InstLine" : 40,
+      "InstName" : "u_uart_slave_tx",
+      "ModuleFile" : "C:/Users/fjbur/OneDrive/Documentos/gowin00_examples/Gowin_UART_Master_RefDesign/project/gw_uart_slave/src/uart_slave.v",
+      "ModuleLine" : 207,
+      "ModuleName" : "uart_slave_tx"
+     }
+    ]
+   }
+  ]
+ }
+]

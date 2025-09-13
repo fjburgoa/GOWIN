@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Module name="freq_div24" Register="23" Alu="22" Lut="2" T_Register="23(23)" T_Alu="22(22)" T_Lut="2(2)"/>

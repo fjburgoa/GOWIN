@@ -1,0 +1,20 @@
+[
+ {
+  "InstFile" : "C:/Users/fjbur/OneDrive/Documentos/gowin07_uartJB2/src/top.v",
+  "InstLine" : 7,
+  "InstName" : "uart_test",
+  "ModuleFile" : "C:/Users/fjbur/OneDrive/Documentos/gowin07_uartJB2/src/top.v",
+  "ModuleLine" : 7,
+  "ModuleName" : "uart_test",
+  "SubInsts" : [
+   {
+    "InstFile" : "C:/Users/fjbur/OneDrive/Documentos/gowin07_uartJB2/src/top.v",
+    "InstLine" : 148,
+    "InstName" : "uart_tx_inst",
+    "ModuleFile" : "C:/Users/fjbur/OneDrive/Documentos/gowin07_uartJB2/src/tx.v",
+    "ModuleLine" : 1,
+    "ModuleName" : "uart_tx"
+   }
+  ]
+ }
+]

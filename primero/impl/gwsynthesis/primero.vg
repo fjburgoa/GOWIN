@@ -1,0 +1,44 @@
+//
+//Written by GowinSynthesis
+//Tool Version "V1.9.11.03 Education"
+//Tue Jul 29 22:23:34 2025
+
+//Source file index table:
+//file0 "\C:/Users/fjbur/OneDrive/Documentos/primero/src/test.v"
+`pragma protect begin_protected
+`pragma protect version="2.3"
+`pragma protect author="default"
+`pragma protect author_info="default"
+`pragma protect encrypt_agent="GOWIN"
+`pragma protect encrypt_agent_info="GOWIN Encrypt Version 2.3"
+
+`pragma protect encoding=(enctype="base64", line_length=76, bytes=256)
+`pragma protect key_keyowner="GOWIN",key_keyname="GWK2023-09",key_method="rsa"
+`pragma protect key_block
+CM7Yc+kiF4/dXcexOP+TGg6gmWAXXeEH0pcxWb8ZZbTIBxeg3o+2XtKmugijb/3qzr2A/rYak8wO
+2KgbR1a7BVclNIFNC1JpH2FoQ7UbEvDf9iESnYnYFGmvi1rg/i1t2g8xRye68Hf3gWJ52d8uH6WL
+PSKwk5UAoexjUas8Qqi0F2M9HhIvHdzfDnxb3gbnQ1mUzDToq8M1MYhLfhVl+JCq5KlHyE8dISoQ
+1q9ccKunHsJeCfNqD4kk11uK9aaV6NvoyG3YfL0UgsWutRm2jLbW4z1RXsvYf1MKwfrO5Qpj+zhs
+wcLqNMN7aj3K1BkcbG7tgamM3IHwLKjqjiIp1Q==
+
+`pragma protect encoding=(enctype="base64", line_length=76, bytes=800)
+`pragma protect data_keyowner="default-ip-vendor"
+`pragma protect data_keyname="default-ip-key"
+`pragma protect data_method="aes128-cfb"
+`pragma protect data_block
+AII2nU84cRelLPS1mC2g5ZWIbmxUxNcDOxwnKHTci37JgAgim+9r2oUWxgEqOylC4cdr5KrHOS35
+4s1KaWW/vR5jkIKr+XhwCCMC4RdN5LDexWiupgbGoPXuVOZpthCS/TgX593/nNdRKfb+j0IyC+JI
+rymgJDzRotNMs1WlUnt+YHGBtP4J+nhvtIIsdxcO4XYBa8StSL8QJEW2DVl5BeGcalOmpYaND5Fw
+27gIfhmYG74pqhsqsYG9+vzBwfBGLrSjO7jd+/WSNtCQPVzvmRPshN6RRtSQ+dNB6KWVL3za+uCy
+KffrazzisBVZtNAPUS59LQXm3aDHM65wNr+AJWbqPBpoj/5BSBh2ILvtu6GE1To9Q0WgfjkWyGtz
+81tJ7CfqtFP3ufinofojXQVbjw/yAPQ5cxEK4bjJZGGt3KF2YFDsI0H74iGROfmTic+aa2RbNrPj
+aZd+LJ9bLI55PjXjEHkrJYBSXL9hFQwMsU5b292PcwupLKKO0gfPjb2K7cF/cLmxGtc6jwd/0yVy
+rm/Ca7Zu9oHNKBK1dOinNAkQA05J1F6nmb9nxhukdpXFVRAgGDZVin4iGIPHxEHbG0kgOq2j/c+4
+kEFNg7uSR788FlqISiAqxlwFXDDj1PNJX4aSwYX4CvXfUDHiDxgtAGG9xnA7zVKyAXNSnJ6xm7Ei
+h3JzDVWFenG+9Cfuss46HZooFVpu+MQnyqkW0/7EL1aJM4SR78+FvZSkSXP3BbH4xYWxVCAnt3Mv
+wgjoHTydz0+fOrsXTRhhTg78+dwdu3iXgkqHuwn8wpKjAIU3g2YrzBvX8jcEaodxBL2PA3QS9lVm
+gqMuerhX1bX0rCogB7F7Vo7mNVXdZvZoMFPD6UECILnLhHr5nnaeudkuvyD0aTdxPr7BeNU5eCov
+TygoSRT+rt1ft9X8hZgXdkqPgx/X3zqB1bhXJRf+Gp6fV3ZZ89GpNmYVVEyo+mDSxo7K6CeMx7ps
+SRTdkrlh9MK0dSA4mN0MA3p61NrH6k/+ddmCsiDlO4X2A2kP7FkpLAeYO3+d3jKFp7EFXSuEe2yj
+hmo=
+`pragma protect end_protected
